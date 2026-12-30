@@ -1,5 +1,15 @@
 import { describe, it, expect, vi } from 'vitest'
-import { archiveMonth, code, decodePath, parseFilters, filterUrl, minutes, related, selectPosts } from '@/lib/journal'
+import {
+  archiveMonth,
+  facetCodes,
+  code,
+  decodePath,
+  parseFilters,
+  filterUrl,
+  minutes,
+  related,
+  selectPosts,
+} from '@/lib/journal'
 import { internalCms } from '@/lib/cmsInternal'
 import { POST } from '@/app/api/read/route'
 
@@ -24,6 +34,15 @@ describe('Blog discovery', () => {
     const index = { kategori: new Set(['bakim']), etiket: new Set(['cam']), arsiv: new Set<string>() }
     const f = parseFilters({ kategori: 'missing', etiket: 'cam', sira: 'eski' })
     expect(filterUrl('/blog', f, index)).toBe('/blog/etiket/cam?kategori=missing&sira=eski')
+  })
+  it('separates distinct labels that share a search spelling', () => {
+    const items = ['Kâr', 'Kar'].map((tag, i) => ({ slug: String(i), tags: [tag], category: tag }))
+    const keys = facetCodes(items, 'tr')
+    expect(keys.tag('Kar')).toBe('kar')
+    expect(keys.tag('Kâr')).not.toBe('kar')
+    const f = parseFilters({ etiket: keys.tag('Kâr'), kategori: keys.category('Kâr') })
+    expect(selectPosts(items, 'tr', f, new Map()).page).toEqual([items[0]])
+    expect(selectPosts(items, 'tr', parseFilters({ ara: 'kar' }), new Map()).page).toHaveLength(2)
   })
   it('combines categories, tags, body search and archive, preserving an encoded URL', () => {
     const f = parseFilters({ ara: 'igne bahçe', etiket: 'cam', arsiv: '2026-12' }, ['kategori', 'agac-bakimi'])

@@ -18,6 +18,31 @@ export function code(value: string, locale: Locale) {
   return key || Array.from(value, (c) => c.codePointAt(0)?.toString(16)).join('-')
 }
 
+// Keep readable URLs for ordinary labels. If they collide, distinguish
+// the spellings consistently across cards, filters and related articles.
+export function facetCodes(posts: BlogPost[], locale: Locale) {
+  const normalize = (name: string) => name.trim().normalize('NFC').toLocaleLowerCase(locale)
+  function build(names: string[]) {
+    const labels = new Set(names.map(normalize))
+    const keys = new Map<string, string>()
+    const owners = new Set<string>()
+    for (const label of [...labels].sort()) {
+      const base = code(label, locale)
+      const key =
+        owners.has(base) || (label !== base && labels.has(base))
+          ? base + '--' + Array.from(label, (c) => c.codePointAt(0)?.toString(16)).join('-')
+          : base
+      keys.set(label, key)
+      if (key === base) owners.add(base)
+    }
+    return (name: string) => keys.get(normalize(name)) ?? code(name, locale)
+  }
+  return {
+    category: build(posts.flatMap((p) => (p.category ? [p.category] : []))),
+    tag: build(posts.flatMap((p) => p.tags ?? [])),
+  }
+}
+
 // Next can deliver percent-encoded path segments, unlike searchParams.
 export function decodePath(parts: string[]) {
   try {
@@ -64,20 +89,21 @@ export function archiveMonth(date?: string) {
   return new Date(date).toISOString().slice(0, 10) === date ? date.slice(0, 7) : ''
 }
 
-export function facets(post: BlogPost, locale: Locale) {
+function facets(post: BlogPost, keys: ReturnType<typeof facetCodes>) {
   return {
-    kategori: post.category ? code(post.category, locale) : '',
-    etiket: (post.tags ?? []).map((t) => code(t, locale)),
+    kategori: post.category ? keys.category(post.category) : '',
+    etiket: (post.tags ?? []).map(keys.tag),
     arsiv: archiveMonth(post.postDate),
   }
 }
 
 export function related(posts: BlogPost[], current: BlogPost, locale: Locale) {
-  const here = facets(current, locale)
+  const codes = facetCodes(posts, locale)
+  const here = facets(current, codes)
   return posts
     .filter((p) => p.slug !== current.slug)
     .map((post) => {
-      const other = facets(post, locale)
+      const other = facets(post, codes)
       const score =
         Number(!!here.kategori && here.kategori === other.kategori) +
         new Set(other.etiket.filter((tag) => here.etiket.includes(tag))).size
@@ -89,6 +115,7 @@ export function related(posts: BlogPost[], current: BlogPost, locale: Locale) {
 }
 
 export function selectPosts(posts: BlogPost[], locale: Locale, f: Filters, reads: Map<string, number>) {
+  const codes = facetCodes(posts, locale)
   const terms = fold(f.ara, locale).split(/\s+/).filter(Boolean)
   const hits = (post: BlogPost) => reads.get(post.slug) ?? 0
   const ranked = [...posts]
@@ -96,7 +123,7 @@ export function selectPosts(posts: BlogPost[], locale: Locale, f: Filters, reads
     .sort((a, b) => hits(b) - hits(a))
     .slice(0, 5)
   const matches = posts.filter((post) => {
-    const keys = facets(post, locale)
+    const keys = facets(post, codes)
     if (
       (f.kategori && keys.kategori !== f.kategori) ||
       (f.etiket && !keys.etiket.includes(f.etiket)) ||

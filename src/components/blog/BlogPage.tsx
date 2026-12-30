@@ -9,7 +9,7 @@ import { PageMasthead } from '@/components/layout/PageMasthead'
 import { ArticleList } from './ArticleList'
 import { Explore } from './Explore'
 import { Read } from './Read'
-import { code, minutes, related, type Query } from '@/lib/journal'
+import { facetCodes, minutes, related, type Query } from '@/lib/journal'
 import { notFound } from 'next/navigation'
 import './blog.css'
 
@@ -56,7 +56,9 @@ export async function ArticlePage({ locale, slug }: { locale: Locale; slug: stri
   const post = await article(locale, slug)
   const { journal } = await editorial(locale)
   const company = await business()
-  const others = related(await posts(locale), post, locale)
+  const items = await posts(locale)
+  const codes = facetCodes(items, locale)
+  const others = related(items, post, locale)
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -91,7 +93,7 @@ export async function ArticlePage({ locale, slug }: { locale: Locale; slug: stri
             </Link>
             <div className="journal-meta">
               {post.category && (
-                <Link href={localePath(locale, '/blog/kategori/' + code(post.category, locale))}>
+                <Link href={localePath(locale, '/blog/kategori/' + codes.category(post.category))}>
                   {post.category}
                 </Link>
               )}
@@ -106,7 +108,7 @@ export async function ArticlePage({ locale, slug }: { locale: Locale; slug: stri
             <div className="reading-text" dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body ?? '') }} />
             <div className="journal-tags">
               {[...new Set(post.tags)].map((tag) => (
-                <Link key={tag} href={localePath(locale, '/blog/etiket/' + code(tag, locale))}>
+                <Link key={tag} href={localePath(locale, '/blog/etiket/' + codes.tag(tag))}>
                   {tag}
                 </Link>
               ))}
