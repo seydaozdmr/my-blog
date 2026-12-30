@@ -54,10 +54,20 @@ iletişim ve hizmet kayıtlarını dil bazında düzenleyin. Hizmetler için ü�
 Bir dilin ana sayfası yayından kaldırılırsa ziyaretçiler o dilin hizmet listesine yönlendirilir. Kaydet taslak oluşturur. Yayınla değişikliği yeni isteklere açar. Görsel seçilmezse paketli fotoğraf kullanılır.
 Menü, alt bilgi, görseller, kurumsal bölümler, SEO, gizlilik ve form alanları panelden değişir.
 Kaydedilen kaydın önizlemesi diğer alanların yayındaki sürümünü kullanır. Önizlemede betikler, harita ve form gönderimi kapalıdır.
-İlk kurulumda 22 koleksiyonda 46 kayıt oluşur. Önceki şemaya yalnızca yeni alanlar ve koleksiyonlar eklenir. Geçişten önce yedek alınır.
+İlk kurulumda 28 koleksiyonda 49 kayıt oluşur. Önceki şemaya yalnızca yeni alanlar ve koleksiyonlar eklenir. Geçişten önce yedek alınır.
 Önce ortak CMS sürümünü yayınlayın. İki servis aynı özel anahtar dosyasını kullanır.
 Caddy geçişi yalnızca bilinen CrownPro yapılandırmasını değiştirir.
 Başarısız geçişte önceki imaj geri yüklenir. DNS geçişini geri almak için eski web kayıtlarını saklayın.
+
+## Blog
+
+CrownPro panelinde **TR · Blog yazıları → Yeni kayıt** yolunu kullanın. Başlık, özet, tarih ve Markdown metni zorunludur. Ara başlıklar için `##` kullanın. Yazar, kategori, kapak ve SEO alanları isteğe bağlıdır. Kapak seçilmezse site fotoğrafı kullanılır.
+
+İlk kayıttan önce Ayarlar sekmesindeki URL kodunu kontrol edin. Aynı yazının EN ve RU çevirilerinde de aynı kodu girin. Kod küçük Latin harfleri, rakam ve tire içerebilir. Çeviri yoksa dil seçici ilgili blog listesine gider.
+
+Taslağı kaydettikten sonra önizlemede yazı ve liste arasında geçiş yapabilirsiniz. Yayınla hemen görünür kılar. Tarih sıralama içindir. Yayından kaldırılan yazı listeden ve site haritasından çıkar.
+
+**TR · Blog sayfası** ve diğer dil karşılıklarından liste başlığını, kapak görselini, menü etiketini, boş durum metnini ve SEO bilgilerini yönetin. Blog başlangıçta boştur. İkinci yazıyla arama görünür. İlk yayın öncesinde liste sayfası noindex olarak sunulur.
 
 ## CMS kapalıyken yerel içerik ekleme
 

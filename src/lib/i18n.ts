@@ -40,6 +40,7 @@ export function socialImages(locale: Locale, slug = 'home') {
 export type ServiceIndex = Partial<Record<Locale, string[]>>
 
 export function translatedPath(locale: Locale, pathname: string, index?: ServiceIndex) {
+  if (pathname.startsWith('/blog/') && index?.[locale] && !index[locale].includes(pathname)) return '/blog'
   const slug = pathname === '/' ? '/' : /^\/products\/([^/]+)$/.exec(pathname)?.[1]
   return slug && index?.[locale] && !index[locale].includes(slug) ? '/products' : pathname
 }

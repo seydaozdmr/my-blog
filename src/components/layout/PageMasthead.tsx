@@ -8,7 +8,7 @@ import { type Locale } from '@/lib/translations'
 
 interface Props {
   locale: Locale
-  section: 'about' | 'products' | 'contact' | 'privacy'
+  section: 'about' | 'products' | 'contact' | 'privacy' | 'blog'
   title: string
   children?: React.ReactNode
   image?: string
@@ -16,10 +16,11 @@ interface Props {
 }
 
 export async function PageMasthead({ locale, section, title, children, image, position }: Props) {
-  const { labels: t } = await editorial(locale)
+  const { journal, labels: t } = await editorial(locale)
   const links = [
     { page: 'products', label: t.footer.services },
     { page: 'about', label: t.about.label },
+    { page: 'blog', label: journal.menu },
     { page: 'contact', label: t.footer.contactLink },
   ]
 

@@ -18,7 +18,7 @@ const featured = [
 ]
 
 export async function HomePage({ locale }: { locale: Locale }) {
-  const { labels: t, about } = await editorial(locale)
+  const { journal, labels: t, about } = await editorial(locale)
   const company = await business()
   const snapshot = await cms()
   const home = snapshot?.[`home-${locale}`][0]
@@ -48,7 +48,7 @@ export async function HomePage({ locale }: { locale: Locale }) {
       <div className="opening">
         <header className="wrap">
           <Link className="brand" href={localePath(locale)} aria-label={t.footer.home}><Logo variant="white" width={144} /></Link>
-          <nav aria-label={t.footer.quickLinks}><a href="#hizmetler">{t.footer.services}</a><a href="#ekip">{copy.team}</a></nav>
+          <nav aria-label={t.footer.quickLinks}><a href="#hizmetler">{t.footer.services}</a><a href="#ekip">{copy.team}</a><Link href={localePath(locale, '/blog')}>{journal.menu}</Link></nav>
           <a className="header-link" href={company.tel}>{t.productList.callNow}<span aria-hidden="true">↗</span></a>
         </header>
         <HeroSlider locale={locale} images={[media(home?.photo1), media(home?.photo2), media(home?.photo3)]}

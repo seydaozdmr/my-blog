@@ -6,7 +6,7 @@ import { cache } from 'react'
 import type { Locale } from './translations'
 import { contactEmail } from './contact'
 
-type Picture = { path: string; alt: string }
+export type Picture = { path: string; alt: string }
 type Slots = 1 | 2 | 3
 type ExtraHome = Partial<Record<`featuredImage${Slots}`, Picture> & Record<`featuredSlug${Slots}`,string>>
 type Page = 'products' | 'about' | 'privacy' | 'contact'
@@ -35,7 +35,22 @@ interface Service {
   slug: string; title: string; description: string; body: string; order: number
   seoTitle?:string; seoDescription?:string; seoImage?:Picture; cover?: Picture; comingSoon?: boolean
 }
-type Content = { settings: Settings[]; preview?:boolean } &
+export interface BlogPost {
+  slug: string
+  title?: string
+  summary?: string
+  postDate?: string
+  body?: string
+  category?: string
+  author?: string
+  cover?: Picture
+  seoTitle?: string
+  seoDescription?: string
+  seoImage?: Picture
+}
+type JournalSettings = Partial<typeof import('./journal.json')['tr']> &
+  Pick<BlogPost, 'cover' | 'seoTitle' | 'seoDescription' | 'seoImage'>
+type Content = Partial<Record<`blog-${Locale}`, BlogPost[]> & Record<`journal-${Locale}`, JournalSettings[]>> & { settings: Settings[]; preview?:boolean } &
   Partial<Record<`${'form'|'privacy'|'ui'|'about'}-${Locale}`,Record<string,string>[]>> & Record<`home-${Locale}`, Home[]> &
   Record<`info-${Locale}`, Info[]> & Record<`services-${Locale}`, Service[]>
 
@@ -102,6 +117,7 @@ export const serviceIndex = cache(async () => {
   return Object.fromEntries(locales.map(lang => [
     lang, [
       ...(content[`home-${lang}`].length ? ['/'] : []),
+      ...(content[`blog-${lang}`] ?? []).map(post => '/blog/' + post.slug),
       ...content[`services-${lang}`].filter(item => !item.comingSoon).map(item => item.slug),
     ],
   ]))

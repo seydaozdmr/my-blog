@@ -170,3 +170,11 @@ html:has(.field-home) { scroll-behavior: smooth }
   .field-home .hero-actions { column-gap: 14px }
   .field-home .discover-link { font-size: .8rem }
 }
+
+@media (max-width: 620px) {
+  .field-home header nav { display: flex; margin-left: auto }
+  .field-home header nav a[href^="#"] { display: none }
+  .field-home header .header-link { margin-left: 0 }
+  .field-home header .brand { min-width: 0 }
+  .field-home header .brand :is(svg,img) { max-width: 100%; height: auto }
+}

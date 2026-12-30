@@ -50,7 +50,7 @@ interface FooterProps {
 
 export async function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
   const company = await business()
-  const { labels: t } = await editorial(locale)
+  const { journal, labels: t } = await editorial(locale)
   const info = (await cms())?.[`info-${locale}`][0]
   const currentYear = new Date().getFullYear()
 
@@ -87,6 +87,7 @@ export async function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
             <ul className="space-y-2 text-[#c7d0c4]">
               <li><Link href={basePath || '/'} className="hover:text-white transition-colors">{t.footer.home}</Link></li>
               <li><Link href={`${basePath}/products`} className="hover:text-white transition-colors">{t.footer.services}</Link></li>
+              <li><Link href={`${basePath}/blog`}>{journal.menu}</Link></li>
               <li><Link href={`${basePath}/contact`} className="hover:text-white transition-colors">{t.footer.contactLink}</Link></li>
               <li>
                 <a href={company.tel} className="hover:text-white transition-colors">

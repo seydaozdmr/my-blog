@@ -108,7 +108,7 @@ describe('localized site', () => {
 
   it('includes only public, active routes with alternate languages in the sitemap', async () => {
     const entries = await sitemap()
-    expect(entries).toHaveLength(33)
+    expect(entries).toHaveLength(36)
     expect(new Set(entries.map(entry => entry.url)).size).toBe(entries.length)
     for (const entry of entries) {
       expect(entry.url).not.toContain('/privacy')
