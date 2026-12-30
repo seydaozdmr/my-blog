@@ -29,7 +29,8 @@ for (const lang of ['tr', 'en', 'ru']) {
   const seo = [['seoTitle','SEO başlığı','text',false],['seoDescription','SEO açıklaması','textarea',false],['seoImage','Paylaşım görseli','image',false]]
   collection('blog-'+lang, prefix+'Blog yazıları', [
     ['title','Başlık'], ['summary','Kısa özet','textarea'], ['postDate','Yazı tarihi'],
-    ['category','Kategori','text',false], ['author','Yazar','text',false],
+    ['category','Konu başlığı','text',false], ['tags','Etiketler','list',false],
+    ['featured','Öne çıkan yazı','checkbox',false], ['author','Yazar','text',false],
     ['body','Yazı (Markdown, ara başlık için ## kullanın)','textarea'],
     ['cover','Kapak fotoğrafı','image',false], ...seo,
   ], false)
@@ -37,6 +38,22 @@ for (const lang of ['tr', 'en', 'ru']) {
     ['menu','Menü etiketi'], ['title','Sayfa başlığı'], ['intro','Giriş','textarea'],
     ['empty','Henüz yazı yok mesajı'], ['services','Hizmetler bağlantısı'], ['read','Okuma bağlantısı'],
     ['back','Listeye dön'], ['more','Diğer yazılar'], ['search','Arama etiketi'], ['noMatch','Sonuç yok mesajı'],
+    ['topics','Konu seçenekleri','list',false], ['tagOptions','Etiket seçenekleri','list',false],
+    ['filters','Filtreler'],
+    ['topicsLabel','Konu başlığı'],
+    ['tagsLabel','Etiket başlığı'],
+    ['archive','Arşiv başlığı'],
+    ['popular','Okunanlar başlığı'],
+    ['period','İstatistik dönemi'],
+    ['featuredLabel','Öne çıkan etiketi'],
+    ['minutes','Okuma süresi birimi'],
+    ['orderLabel','Sıralama'],
+    ['latest','Yeni'],
+    ['oldest','Eski'],
+    ['rank','Popüler'],
+    ['reset','Filtre sıfırlama'],
+    ['nextPage','Sonraki'],
+    ['prevPage','Önceki'],
     ['clear','Aramayı temizle'], ['cover','Sayfa kapağı','image',false], ...seo,
   ])(journal[lang])
   const extra = {}, fields = []

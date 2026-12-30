@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 
-export async function internalCms(path: 'contact' | 'preview', options: RequestInit) {
+export async function internalCms(path: 'contact' | 'preview' | 'read' | `reads-${import('./translations').Locale}`, options: RequestInit) {
   const keyFile = process.env.CROWN_KEY_FILE
   if (!keyFile) throw Error('CMS integration not configured')
   const key = (await readFile(keyFile, 'utf8')).trim()
