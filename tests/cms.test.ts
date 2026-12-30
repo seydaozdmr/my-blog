@@ -38,3 +38,10 @@ it('omits unavailable translations and switches to the target catalogue', () => 
   expect(translatedPath('en', path, index)).toBe(path)
   expect(Object.keys(publishedAlternates('en', path, index).languages)).toEqual(['en'])
 })
+
+it('routes withdrawn landing pages to the catalogue and removes their alternates', () => {
+  const index = { tr: ['/'], en: [], ru: ['/'] }
+  expect(translatedPath('en', '/', index)).toBe('/products')
+  expect(Object.keys(publishedAlternates('tr', '/', index).languages)).toEqual(['tr', 'ru', 'x-default'])
+  expect(translatedPath('en', '/', undefined)).toBe('/')
+})

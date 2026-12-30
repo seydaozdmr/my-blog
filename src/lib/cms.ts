@@ -1,4 +1,4 @@
-import { locales } from './i18n'
+import { locales, publishedAlternates } from './i18n'
 import { connection } from 'next/server'
 import { cache } from 'react'
 import type { Locale } from './translations'
@@ -70,6 +70,13 @@ export const serviceIndex = cache(async () => {
   const content = await cms()
   if (!content) return undefined
   return Object.fromEntries(locales.map(lang => [
-    lang, content[`services-${lang}`].filter(item => !item.comingSoon).map(item => item.slug),
+    lang, [
+      ...(content[`home-${lang}`].length ? ['/'] : []),
+      ...content[`services-${lang}`].filter(item => !item.comingSoon).map(item => item.slug),
+    ],
   ]))
 })
+
+export async function homeAlternates(locale: Locale) {
+  return publishedAlternates(locale, '/', await serviceIndex())
+}

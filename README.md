@@ -51,7 +51,7 @@ her istekte okur. CMS kapalıysa sağlık kontrolü başarısız olur. Taslaklar
 
 Ortak panelde CrownPro’yu seçin. Firma ve mesai bilgileri üç dilde ortaktır. Ana sayfa, tanıtım,
 iletişim ve hizmet kayıtlarını dil bazında düzenleyin. Hizmetler için üç dilde aynı kodu kullanın.
-Kaydet taslak oluşturur. Yayınla değişikliği yeni isteklere açar. Görsel seçilmezse paketli fotoğraf kullanılır.
+Bir dilin ana sayfası yayından kaldırılırsa ziyaretçiler o dilin hizmet listesine yönlendirilir. Kaydet taslak oluşturur. Yayınla değişikliği yeni isteklere açar. Görsel seçilmezse paketli fotoğraf kullanılır.
 Arayüz etiketleri, gizlilik metni, bazı kurumsal bölümler ve varsayılan görseller kaynak kodda kalır.
 İlk kurulumda CMS yedeklenir ve 34 kayıt tek işlemde eklenir. Sonraki yayınlar kayıtları değiştirmez.
 Caddy alan adı bloğu ilk kurulumda eklenir. Sonraki yapılandırma değişiklikleri ayrıca uygulanmalıdır.
