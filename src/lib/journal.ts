@@ -18,6 +18,15 @@ export function code(value: string, locale: Locale) {
   return key || Array.from(value, (c) => c.codePointAt(0)?.toString(16)).join('-')
 }
 
+// Next can deliver percent-encoded path segments, unlike searchParams.
+export function decodePath(parts: string[]) {
+  try {
+    return parts.map((part) => decodeURIComponent(part))
+  } catch {
+    return ['invalid']
+  }
+}
+
 export function parseFilters(query: Query, parts: string[] = []): Filters {
   const get = (key: string) => (typeof query[key] === 'string' ? query[key].trim() : '')
   const [name, ...rest] = parts
@@ -48,11 +57,16 @@ export function filterUrl(base: string, f: Filters) {
   return base + path + (params.size ? '?' + params : '')
 }
 
+export function archiveMonth(date?: string) {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) return ''
+  return new Date(date).toISOString().slice(0, 10) === date ? date.slice(0, 7) : ''
+}
+
 export function facets(post: BlogPost, locale: Locale) {
   return {
     kategori: post.category ? code(post.category, locale) : '',
     etiket: (post.tags ?? []).map((t) => code(t, locale)),
-    arsiv: post.postDate?.slice(0, 7) ?? '',
+    arsiv: archiveMonth(post.postDate),
   }
 }
 

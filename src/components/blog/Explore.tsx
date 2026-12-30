@@ -6,7 +6,7 @@ import type { Locale } from '@/lib/translations'
 import type journal from '@/lib/journal.json'
 import { internalCms } from '@/lib/cmsInternal'
 import { localePath } from '@/lib/i18n'
-import { code, filterUrl, parseFilters, selectPosts, type Filters, type Query } from '@/lib/journal'
+import { archiveMonth, code, decodePath, filterUrl, parseFilters, selectPosts, type Filters, type Query } from '@/lib/journal'
 import { ArticleList } from './ArticleList'
 
 async function counts(locale: Locale) {
@@ -23,7 +23,8 @@ async function counts(locale: Locale) {
 }
 
 type Props = { items: BlogPost[]; locale: Locale; copy: typeof journal.tr; query: Query; parts?: string[] }
-export async function Explore({ items, locale, copy, query, parts = [] }: Props) {
+export async function Explore({ items, locale, copy, query, parts: rawParts = [] }: Props) {
+  const parts = decodePath(rawParts)
   const f = parseFilters(query, parts)
   const base = localePath(locale, '/blog')
   const topics = new Map<string, { title: string; count: number }>()
@@ -37,7 +38,7 @@ export async function Explore({ items, locale, copy, query, parts = [] }: Props)
       topics.set(key, row)
     }
     for (const tag of post.tags ?? []) tags.set(code(tag, locale), tag)
-    const date = post.postDate?.slice(0, 7)
+    const date = archiveMonth(post.postDate)
     if (date) months.set(date, (months.get(date) ?? 0) + 1)
   }
   if (

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { code, parseFilters, filterUrl, minutes, related, selectPosts } from '@/lib/journal'
+import { archiveMonth, code, decodePath, parseFilters, filterUrl, minutes, related, selectPosts } from '@/lib/journal'
 import { internalCms } from '@/lib/cmsInternal'
 import { POST } from '@/app/api/read/route'
 
@@ -16,11 +16,17 @@ const posts = Array.from({ length: 8 }, (_, i) => ({
 const ranked = new Map(posts.map((p, i) => [p.slug, i]))
 const run = (query: Record<string, string>) => selectPosts(posts, 'tr', parseFilters(query), ranked)
 describe('Blog discovery', () => {
+  it('ignores invalid and incomplete draft dates in the archive', () => {
+    for (const date of [undefined, '2026-13-01', '2026-02-29', '2026-12']) expect(archiveMonth(date)).toBe('')
+    expect(archiveMonth('2024-02-29')).toBe('2024-02')
+  })
   it('combines categories, tags, body search and archive, preserving an encoded URL', () => {
     const f = parseFilters({ ara: 'igne bahçe', etiket: 'cam', arsiv: '2026-12' }, ['kategori', 'agac-bakimi'])
     expect(filterUrl('/blog', f)).toBe('/blog/kategori/agac-bakimi?etiket=cam&arsiv=2026-12&ara=igne+bah%C3%A7e')
     expect(selectPosts(posts, 'tr', f, ranked).page).toEqual([posts[4]])
     expect(run({ arsiv: '2025-10', etiket: 'cam' }).page).toEqual([])
+    expect(decodePath(['etiket', encodeURIComponent('сосна')])).toEqual(['etiket', 'сосна'])
+    expect(decodePath(['etiket', '%zz'])).toEqual(['invalid'])
     expect(code('Уход за деревьями', 'ru')).toBe('уход-за-деревьями')
     expect(filterUrl('/blog', parseFilters({}, ['arsiv', '2026', '12']))).toBe('/blog/arsiv/2026/12')
   })
