@@ -1,8 +1,9 @@
+import { editorial } from '@/lib/editorial'
 import { business, cms } from '@/lib/cms'
 import { FaInstagram, FaFacebook, FaYoutube, FaWhatsapp, FaTiktok } from 'react-icons/fa'
 import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
-import { getT, Locale } from '@/lib/translations'
+import { type Locale } from '@/lib/translations'
 
 const SOCIAL_LINKS = [
   {
@@ -49,7 +50,7 @@ interface FooterProps {
 
 export async function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
   const company = await business()
-  const t = getT(locale)
+  const { labels: t } = await editorial(locale)
   const info = (await cms())?.[`info-${locale}`][0]
   const currentYear = new Date().getFullYear()
 
@@ -102,10 +103,10 @@ export async function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
               {t.footer.follow}
             </p>
             <div className="flex items-center gap-3">
-              {SOCIAL_LINKS.map(({ label, href, icon: Icon, hoverColor, bg }) => (
+              {SOCIAL_LINKS.filter(({label}) => label === 'WhatsApp' || !info || company.social[label as keyof typeof company.social]).map(({ label, href, icon: Icon, hoverColor, bg }) => (
                 <a
                   key={label}
-                  href={label === 'WhatsApp' ? company.whatsapp : href}
+                  href={label === 'WhatsApp' ? company.whatsapp : company.social[label as keyof typeof company.social] ?? href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
@@ -127,7 +128,7 @@ export async function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
         </div>
 
         <div className="border-t border-white/5 py-5 text-center text-[#b7c3b7] text-sm flex flex-col sm:flex-row items-center justify-center gap-3">
-          <p>© {currentYear} CrownPro — {t.footer.rights}</p>
+          <p>© {currentYear} {company.name} — {t.footer.rights}</p>
           <span className="hidden sm:inline">·</span>
           <Link href={`${basePath}/privacy`} className="hover:text-[#c7d0c4] transition-colors">
             {t.footer.privacy}

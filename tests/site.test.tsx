@@ -4,7 +4,7 @@ import { access } from 'node:fs/promises'
 import path from 'node:path'
 import { getAllServices, getServiceBySlug } from '@/lib/mdUtils'
 import { getAlternates, getPathLocale, localePath, locales, localizedUrl, stripLocale } from '@/lib/i18n'
-import { contactCopy, contactEmail, contactMailto } from '@/lib/contact'
+import { contactCopy, contactEmail } from '@/lib/contact'
 import { renderMarkdown } from '@/lib/markdown'
 import { getT } from '@/lib/translations'
 import { ServicesSection } from '@/components/home/ServicesSection'
@@ -95,17 +95,11 @@ describe('localized site', () => {
     expect(html).toContain('href="https://example.com"')
   })
 
-  it.each(locales)('%s contact form opens a correctly encoded draft with localized fields', locale => {
+  it.each(locales)('%s contact form posts to the site with localized fields', locale => {
     const t = contactCopy[locale]
-    const data = { name: 'A & B', email: 'person@example.com', phone: '+90 555', subject: t.subjects[0], message: 'First line\nSecond line & details' }
-    const url = new URL(contactMailto(data, locale))
-    expect(url.pathname).toBe(contactEmail)
-    expect(url.searchParams.get('subject')).toBe(data.subject)
-    expect(url.searchParams.get('body')).toContain(data.message)
-    expect(url.searchParams.get('body')).toContain(`${t.name}: A & B`)
     const html = renderToStaticMarkup(<ContactForm locale={locale} />)
-    expect(html).toContain(`action="mailto:${contactEmail}"`)
-    expect(html).toContain('encType="text/plain"')
+    expect(html).toContain(`href="mailto:${contactEmail}"`)
+    expect(html).toContain('action="/api/contact"')
     expect(html).toContain(t.submit)
     expect(html).toContain(t.name)
     expect(html).toContain(t.note)

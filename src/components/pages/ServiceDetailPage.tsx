@@ -1,9 +1,10 @@
+import { editorial } from '@/lib/editorial'
 import { business, serviceIndex } from '@/lib/cms'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { localServices, getServiceBySlug } from '@/lib/mdUtils'
 import { publishedAlternates, localizedUrl, localePath, socialImages } from '@/lib/i18n'
-import { getT, type Locale } from '@/lib/translations'
+import { type Locale } from '@/lib/translations'
 import { PageMasthead, ContactBand } from '@/components/layout/PageMasthead'
 import { renderMarkdown } from '@/lib/markdown'
 import type { Metadata } from 'next'
@@ -22,18 +23,21 @@ export async function serviceMetadata(slug: string, locale: Locale): Promise<Met
   const service = await activeService(slug, locale)
   const original = (await localServices(locale)).find(s => s.slug === slug && !s.comingSoon)
   const pathname = `/products/${slug}`
+  const title = (service.seoTitle || service.title) + ' | ' + (await business()).name
+  const description = service.seoDescription || service.description
+  const images = service.seoImage ? [new URL(service.seoImage, localizedUrl(locale)).href] : socialImages(locale, original?.slug)
   const ogLocales = { tr: 'tr_TR', en: 'en_US', ru: 'ru_RU' }
   return {
-    title: service.title,
-    description: service.description,
+    title: {absolute:title}, twitter: {card:"summary_large_image",title,description,images},
+    description,
     alternates: publishedAlternates(locale, pathname, await serviceIndex()),
     openGraph: {
-      title: `${service.title} | CrownPro`,
-      description: service.description,
+      title,
+      description,
       url: localizedUrl(locale, pathname),
       locale: ogLocales[locale],
       alternateLocale: Object.entries(ogLocales).filter(([key]) => key !== locale).map(([, value]) => value),
-      images: socialImages(locale, original?.slug),
+      images,
     },
   }
 }
@@ -42,7 +46,7 @@ export async function ServiceDetailPage({ slug, locale }: { slug: string; locale
   const company = await business()
   const service = await activeService(slug, locale)
   const htmlContent = renderMarkdown(service.content)
-  const t = getT(locale)
+  const { labels: t } = await editorial(locale)
 
   return (
     <>

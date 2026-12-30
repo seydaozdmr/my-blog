@@ -43,6 +43,7 @@ export async function getAllServices(locale: Locale = 'tr'): Promise<IService[]>
     const original = services.find(service => service.slug === item.slug)
     return {
       id: original?.id ?? 1000 + index, slug: item.slug, key: original?.key ?? item.slug,
+      seoTitle:item.seoTitle, seoDescription:item.seoDescription, seoImage:media(item.seoImage),
       title: item.title, description: item.description, order: item.order,
       image: media(item.cover) ?? original?.image ?? '/new_images/IMG_0029.webp',
       imagePosition: original?.imagePosition, content: item.body ?? '', comingSoon: !!item.comingSoon,

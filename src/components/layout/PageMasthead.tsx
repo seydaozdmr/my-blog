@@ -1,9 +1,10 @@
+import { editorial } from '@/lib/editorial'
 import { business } from '@/lib/cms'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
 import { localePath } from '@/lib/i18n'
-import { getT, type Locale } from '@/lib/translations'
+import { type Locale } from '@/lib/translations'
 
 interface Props {
   locale: Locale
@@ -14,8 +15,8 @@ interface Props {
   position?: string
 }
 
-export function PageMasthead({ locale, section, title, children, image, position }: Props) {
-  const t = getT(locale)
+export async function PageMasthead({ locale, section, title, children, image, position }: Props) {
+  const { labels: t } = await editorial(locale)
   const links = [
     { page: 'products', label: t.footer.services },
     { page: 'about', label: t.about.label },

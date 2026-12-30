@@ -52,9 +52,11 @@ her istekte okur. CMS kapalıysa sağlık kontrolü başarısız olur. Taslaklar
 Ortak panelde CrownPro’yu seçin. Firma ve mesai bilgileri üç dilde ortaktır. Ana sayfa, tanıtım,
 iletişim ve hizmet kayıtlarını dil bazında düzenleyin. Hizmetler için üç dilde aynı kodu kullanın.
 Bir dilin ana sayfası yayından kaldırılırsa ziyaretçiler o dilin hizmet listesine yönlendirilir. Kaydet taslak oluşturur. Yayınla değişikliği yeni isteklere açar. Görsel seçilmezse paketli fotoğraf kullanılır.
-Arayüz etiketleri, gizlilik metni, bazı kurumsal bölümler ve varsayılan görseller kaynak kodda kalır.
-İlk kurulumda CMS yedeklenir ve 34 kayıt tek işlemde eklenir. Sonraki yayınlar kayıtları değiştirmez.
-Caddy alan adı bloğu ilk kurulumda eklenir. Sonraki yapılandırma değişiklikleri ayrıca uygulanmalıdır.
+Menü, alt bilgi, görseller, kurumsal bölümler, SEO, gizlilik ve form alanları panelden değişir.
+Kaydedilen kaydın önizlemesi diğer alanların yayındaki sürümünü kullanır. Önizlemede betikler, harita ve form gönderimi kapalıdır.
+İlk kurulumda 22 koleksiyonda 46 kayıt oluşur. Önceki şemaya yalnızca yeni alanlar ve koleksiyonlar eklenir. Geçişten önce yedek alınır.
+Önce ortak CMS sürümünü yayınlayın. İki servis aynı özel anahtar dosyasını kullanır.
+Caddy geçişi yalnızca bilinen CrownPro yapılandırmasını değiştirir.
 Başarısız geçişte önceki imaj geri yüklenir. DNS geçişini geri almak için eski web kayıtlarını saklayın.
 
 ## CMS kapalıyken yerel içerik ekleme
@@ -108,10 +110,8 @@ Query parametreleri yönlendirmede korunur.
 
 ## İletişim ve kişisel veri
 
-WhatsApp seçildiğinde ad, konu ve mesaj WhatsApp’a aktarılır. Gönderimi kullanıcı tamamlar. E-posta seçeneğinde form sunucu endpoint’ine POST etmez ve mesajı diske kaydetmez. Kullanıcının e-posta
-uygulamasında doldurulmuş bir taslak açar; gönderim kullanıcı tarafından o uygulamada yapılır.
-E-posta uygulaması açılmadığında doğrudan e-posta ve telefon bağlantıları kullanılabilir.
-Formun açılması mesajın gönderildiği anlamına gelmez; arayüz bunu açıkça belirtir.
+WhatsApp seçildiğinde ad, konu ve mesaj WhatsApp’a aktarılır. Gönderimi kullanıcı tamamlar. Gönder düğmesi /api/contact üzerinden mesajı CMS’ye kaydeder. Yönetici veya yayıncı Gelen Kutusu üzerinden mesajları okuyabilir ve silebilir. Aktif veritabanındaki mesajlar 90 gün sonra temizlenir.
+CMS olmadan telefon, WhatsApp ve doğrudan e-posta bağlantıları kullanılabilir.
 
 Mesaj kayıtlarını veya müşteri verilerini repoya eklemeyin. `src/content/messages/` Git’te
 yok sayılır. Önceden takip edilen mesajlar çalışma ağacından kaldırılmıştır; mevcut Git
