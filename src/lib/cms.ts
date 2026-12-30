@@ -41,6 +41,8 @@ export interface BlogPost {
   summary?: string
   postDate?: string
   body?: string
+  tags?: string[]
+  featured?: boolean
   category?: string
   author?: string
   cover?: Picture
