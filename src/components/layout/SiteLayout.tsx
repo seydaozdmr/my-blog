@@ -1,4 +1,4 @@
-import { business } from '@/lib/cms'
+import { business, serviceIndex } from '@/lib/cms'
 import localFont from 'next/font/local'
 import { Footer } from './Footer'
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher'
@@ -38,7 +38,7 @@ export async function SiteLayout({ children, locale }: { children: React.ReactNo
             'https://www.youtube.com/@crownprotr',
           ]}
         />
-        <LanguageSwitcher />
+        <LanguageSwitcher services={await serviceIndex()} />
         <main>{children}</main>
         <Footer locale={locale} basePath={locale === "tr" ? "" : `/${locale}`} />
       </body>

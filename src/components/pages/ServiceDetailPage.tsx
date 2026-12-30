@@ -1,8 +1,8 @@
-import { business } from '@/lib/cms'
+import { business, serviceIndex } from '@/lib/cms'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { localServices, getServiceBySlug } from '@/lib/mdUtils'
-import { getAlternates, localizedUrl, localePath, socialImages } from '@/lib/i18n'
+import { publishedAlternates, localizedUrl, localePath, socialImages } from '@/lib/i18n'
 import { getT, type Locale } from '@/lib/translations'
 import { PageMasthead, ContactBand } from '@/components/layout/PageMasthead'
 import { renderMarkdown } from '@/lib/markdown'
@@ -26,7 +26,7 @@ export async function serviceMetadata(slug: string, locale: Locale): Promise<Met
   return {
     title: service.title,
     description: service.description,
-    alternates: getAlternates(locale, pathname),
+    alternates: publishedAlternates(locale, pathname, await serviceIndex()),
     openGraph: {
       title: `${service.title} | CrownPro`,
       description: service.description,

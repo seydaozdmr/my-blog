@@ -1,3 +1,4 @@
+import { locales } from './i18n'
 import { connection } from 'next/server'
 import { cache } from 'react'
 import type { Locale } from './translations'
@@ -63,4 +64,12 @@ export const business = cache(async () => {
     experience: settings?.experience ?? 4, projects: settings?.projects ?? 500,
     opens: time(settings?.opens, '08:00'), closes: time(settings?.closes, '18:00'),
   }
+})
+
+export const serviceIndex = cache(async () => {
+  const content = await cms()
+  if (!content) return undefined
+  return Object.fromEntries(locales.map(lang => [
+    lang, content[`services-${lang}`].filter(item => !item.comingSoon).map(item => item.slug),
+  ]))
 })

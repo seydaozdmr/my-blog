@@ -1,3 +1,4 @@
+import { publishedAlternates, translatedPath } from '@/lib/i18n'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { media, published } from '@/lib/cms'
 
@@ -28,4 +29,12 @@ describe('CrownPro CMS', () => {
     await expect(published()).rejects.toThrow('Invalid CMS')
     await expect(published()).rejects.toThrow('Missing CMS')
   })
+})
+
+it('omits unavailable translations and switches to the target catalogue', () => {
+  const index = { tr: [], en: ['tree'], ru: [] }
+  const path = '/products/tree'
+  expect(translatedPath('ru', path, index)).toBe('/products')
+  expect(translatedPath('en', path, index)).toBe(path)
+  expect(Object.keys(publishedAlternates('en', path, index).languages)).toEqual(['en'])
 })

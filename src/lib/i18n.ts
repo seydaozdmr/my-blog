@@ -36,3 +36,19 @@ export function stripLocale(pathname: string) {
 export function socialImages(locale: Locale, slug = 'home') {
   return [{ url: `${siteUrl}/og/${locale}/${slug}.png`, width: 1200, height: 630 }]
 }
+
+export type ServiceIndex = Partial<Record<Locale, string[]>>
+
+export function translatedPath(locale: Locale, pathname: string, index?: ServiceIndex) {
+  const slug = /^\/products\/([^/]+)$/.exec(pathname)?.[1]
+  return slug && index?.[locale] && !index[locale].includes(slug) ? '/products' : pathname
+}
+
+export function publishedAlternates(locale: Locale, pathname: string, index?: ServiceIndex) {
+  const { canonical, languages } = getAlternates(locale, pathname)
+  return {
+    canonical,
+    languages: Object.fromEntries(Object.entries(languages).filter(([key]) =>
+      translatedPath(key === 'x-default' ? 'tr' : key as Locale, pathname, index) === pathname)),
+  }
+}

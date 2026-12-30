@@ -1,11 +1,10 @@
 'use client'
 
-import { usePathname, useRouter } from 'next/navigation'
-import { getPathLocale, localePath, stripLocale } from '@/lib/i18n'
+import { usePathname } from 'next/navigation'
+import { getPathLocale, localePath, stripLocale, translatedPath, type ServiceIndex } from '@/lib/i18n'
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ services }: { services?: ServiceIndex }) {
   const pathname = usePathname()
-  const router = useRouter()
 
   const currentLocale = getPathLocale(pathname)
   const isEn = currentLocale === 'en'
@@ -15,7 +14,8 @@ export function LanguageSwitcher() {
 
   function switchTo(locale: 'tr' | 'en' | 'ru') {
     document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000`
-    router.push(localePath(locale, basePath) + window.location.search + window.location.hash)
+    const target = translatedPath(locale, basePath, services)
+    window.location.assign(localePath(locale, target) + window.location.search + (target === basePath ? window.location.hash : ''))
   }
 
   return (
