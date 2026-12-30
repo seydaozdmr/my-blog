@@ -159,3 +159,14 @@ html:has(.field-home) { scroll-behavior: smooth }
     object-fit: cover;
   }
 }
+
+.field-home .hero-actions { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; margin-top: 22px }
+.field-home .hero-actions .action { margin: 0; gap: 14px }
+.field-home .discover-link { font-size: .9rem; font-weight: 600; border-bottom: 1px solid currentColor }
+.field-home .header-link { white-space: nowrap }
+@media (max-width: 540px) {
+  .field-home header nav { display: none }
+  .field-home .header-link { margin-left: auto }
+  .field-home .hero-actions { column-gap: 14px }
+  .field-home .discover-link { font-size: .8rem }
+}

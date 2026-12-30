@@ -1,3 +1,4 @@
+import { business } from '@/lib/cms'
 import { getAlternates } from '@/lib/i18n'
 import { Metadata } from 'next'
 import { PageMasthead } from '@/components/layout/PageMasthead'
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const company = await business()
   return (
     <>
       <PageMasthead locale="tr" section="privacy" title="Gizlilik Politikası" />
@@ -30,7 +32,7 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-gray-800">2. Toplanan Veriler</h2>
             <h3 className="font-semibold text-gray-700">İletişim Formu</h3>
             <p className="text-gray-600 leading-relaxed">
-              İletişim formuna yazdığınız ad soyad, e-posta adresi, isteğe bağlı telefon numarası, konu ve mesaj, cihazınızdaki e-posta uygulamasında taslak hazırlamak için kullanılır. Form bu bilgileri site sunucusuna göndermez veya dosyaya kaydetmez. Taslağı e-posta uygulamanızda gönderirseniz mesajınız bize ulaşır ve talebinize yanıt vermek için kullanılır.
+              İletişim formuna yazdığınız ad soyad, e-posta adresi, isteğe bağlı telefon numarası, konu ve mesaj, cihazınızdaki e-posta uygulamasında taslak hazırlamak için kullanılır. Form bu bilgileri site sunucusuna göndermez veya dosyaya kaydetmez. Taslağı e-posta uygulamanızda gönderirseniz mesajınız bize ulaşır ve talebinize yanıt vermek için kullanılır. WhatsApp’ı seçerseniz adınız, konu ve mesajınız taslak oluşturmak için WhatsApp’a aktarılır. Mesajı uygulamada gönderirsiniz.
             </p>
             <h3 className="font-semibold text-gray-700 mt-4">IP Adresi</h3>
             <p className="text-gray-600 leading-relaxed">
@@ -88,7 +90,7 @@ export default function PrivacyPage() {
               <li>İşleme itiraz etme</li>
             </ul>
             <p className="text-gray-600 leading-relaxed">
-              Talepleriniz için: <a href="mailto:ruzgarozdemir@crownprotr.com" className="text-[#37543d] hover:underline">ruzgarozdemir@crownprotr.com</a>
+              Talepleriniz için: <a href={`mailto:${company.email}`} className="text-[#37543d] hover:underline">{company.email}</a>
             </p>
           </section>
 
@@ -96,8 +98,8 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-bold text-gray-800">6. İletişim</h2>
             <p className="text-gray-600 leading-relaxed">
               CrownPro — Muratpaşa, Antalya, Türkiye<br />
-              E-posta: <a href="mailto:ruzgarozdemir@crownprotr.com" className="text-[#37543d] hover:underline">ruzgarozdemir@crownprotr.com</a><br />
-              Tel: <a href="tel:+905511672228" className="text-[#37543d] hover:underline">+90 551 167 22 28</a>
+              E-posta: <a href={`mailto:${company.email}`} className="text-[#37543d] hover:underline">{company.email}</a><br />
+              Tel: <a href={company.tel} className="text-[#37543d] hover:underline">{company.display}</a>
             </p>
           </section>
         </div>

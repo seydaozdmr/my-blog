@@ -1,3 +1,4 @@
+import { business, cms } from '@/lib/cms'
 import { FaInstagram, FaFacebook, FaYoutube, FaWhatsapp, FaTiktok } from 'react-icons/fa'
 import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
@@ -46,8 +47,10 @@ interface FooterProps {
   basePath?: string
 }
 
-export function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
+export async function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
+  const company = await business()
   const t = getT(locale)
+  const info = (await cms())?.[`info-${locale}`][0]
   const currentYear = new Date().getFullYear()
 
   return (
@@ -64,16 +67,15 @@ export function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
           <div>
             <h3 className="text-xl font-bold mb-4">{t.footer.contact}</h3>
             <address className="not-italic text-[#c7d0c4]">
-              <p className="mb-2">Muratpaşa, Antalya</p>
-              <p className="mb-2">Antalya, Türkiye</p>
+              <p className="mb-2">{info?.address ?? 'Muratpaşa, Antalya, Türkiye'}</p>
               <p className="mb-2">
-                <a href="tel:+905511672228" className="hover:text-white transition-colors">
-                  +90 (551) 167 22 28
+                <a href={company.tel} className="hover:text-white transition-colors">
+                  {company.display}
                 </a>
               </p>
               <p>
-                <a href="mailto:ruzgarozdemir@crownprotr.com" className="hover:text-white transition-colors">
-                  ruzgarozdemir@crownprotr.com
+                <a href={`mailto:${company.email}`} className="hover:text-white transition-colors">
+                  {company.email}
                 </a>
               </p>
             </address>
@@ -86,7 +88,7 @@ export function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
               <li><Link href={`${basePath}/products`} className="hover:text-white transition-colors">{t.footer.services}</Link></li>
               <li><Link href={`${basePath}/contact`} className="hover:text-white transition-colors">{t.footer.contactLink}</Link></li>
               <li>
-                <a href="tel:+905511672228" className="hover:text-white transition-colors">
+                <a href={company.tel} className="hover:text-white transition-colors">
                   {t.footer.getQuote}
                 </a>
               </li>
@@ -103,7 +105,7 @@ export function Footer({ locale = 'tr', basePath = '' }: FooterProps) {
               {SOCIAL_LINKS.map(({ label, href, icon: Icon, hoverColor, bg }) => (
                 <a
                   key={label}
-                  href={href}
+                  href={label === 'WhatsApp' ? company.whatsapp : href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}

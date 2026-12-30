@@ -1,3 +1,4 @@
+import { business } from '@/lib/cms'
 import { getAllServices } from '@/lib/mdUtils'
 import { ProductList } from '@/components/services/ProductList'
 import { PageMasthead, ContactBand } from '@/components/layout/PageMasthead'
@@ -21,7 +22,7 @@ export async function ProductsPage({ locale }: { locale: Locale }) {
       <PageMasthead locale={locale} section="products" title={t.productsPage.heroTitle} image="/new_images/IMG_0029.webp" position="50% 42%">
         {t.services.subtitle}
       </PageMasthead>
-      <ProductList services={services} locale={locale} basePath={basePath} />
+      <ProductList tel={(await business()).tel} services={services} locale={locale} basePath={basePath} />
       <ContactBand locale={locale} title={t.serviceDetail.ctaTitle} message={t.serviceDetail.sendMessage}>
         {t.serviceDetail.ctaSubtitle}
       </ContactBand>

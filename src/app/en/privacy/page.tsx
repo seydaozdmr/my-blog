@@ -1,3 +1,4 @@
+import { business } from '@/lib/cms'
 import { getAlternates } from '@/lib/i18n'
 import { Metadata } from 'next'
 import { PageMasthead } from '@/components/layout/PageMasthead'
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function EnPrivacyPage() {
+export default async function EnPrivacyPage() {
+  const company = await business()
   return (
     <>
       <PageMasthead locale="en" section="privacy" title="Privacy Policy" />
@@ -30,7 +32,7 @@ export default function EnPrivacyPage() {
             <h2 className="text-xl font-bold text-gray-800">2. Data Collected</h2>
             <h3 className="font-semibold text-gray-700">Contact Form</h3>
             <p className="text-gray-600 leading-relaxed">
-              The name, email address, optional phone number, subject and message entered in the contact form are used to prepare a draft in your email app. The form does not send these details to the website server or save them to a file. If you send the draft in your email app, we receive your message and use it to respond to your enquiry.
+              The name, email address, optional phone number, subject and message entered in the contact form are used to prepare a draft in your email app. The form does not send these details to the website server or save them to a file. If you send the draft in your email app, we receive your message and use it to respond to your enquiry. If you select WhatsApp, your name, subject and message are passed to WhatsApp to prepare a draft. You send it in the app.
             </p>
             <h3 className="font-semibold text-gray-700 mt-4">IP Address</h3>
             <p className="text-gray-600 leading-relaxed">
@@ -88,7 +90,7 @@ export default function EnPrivacyPage() {
               <li>Right to object to processing</li>
             </ul>
             <p className="text-gray-600 leading-relaxed">
-              To exercise your rights: <a href="mailto:ruzgarozdemir@crownprotr.com" className="text-[#37543d] hover:underline">ruzgarozdemir@crownprotr.com</a>
+              To exercise your rights: <a href={`mailto:${company.email}`} className="text-[#37543d] hover:underline">{company.email}</a>
             </p>
           </section>
 
@@ -96,8 +98,8 @@ export default function EnPrivacyPage() {
             <h2 className="text-xl font-bold text-gray-800">6. Contact</h2>
             <p className="text-gray-600 leading-relaxed">
               CrownPro — Muratpaşa, Antalya, Turkey<br />
-              Email: <a href="mailto:ruzgarozdemir@crownprotr.com" className="text-[#37543d] hover:underline">ruzgarozdemir@crownprotr.com</a><br />
-              Phone: <a href="tel:+905511672228" className="text-[#37543d] hover:underline">+90 551 167 22 28</a>
+              Email: <a href={`mailto:${company.email}`} className="text-[#37543d] hover:underline">{company.email}</a><br />
+              Phone: <a href={company.tel} className="text-[#37543d] hover:underline">{company.display}</a>
             </p>
           </section>
         </div>

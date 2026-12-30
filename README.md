@@ -42,7 +42,22 @@ npm run check      # Yukarıdaki kontrolleri sırayla çalıştırır
 
 Hakkımızda ve gizlilik politikası gibi uzun metinler dil başına ilgili sayfa dosyasında tutulur.
 
-## İçerik ekleme
+## Hostinger ve Site CMS
+
+Üretimde yerel CI panelindeki CrownPro işini veya `~/Developer/yerel-ci/yerel-deploy.sh crownpro` komutunu kullanın.
+`durum` sürümleri karşılaştırır. `deneme` imajı yerelde derler. Docker üretim derlemesi CMS_ENABLED=1 ile çalışır.
+CMS_ORIGIN yalnızca sunucunun özel ağındaki Site CMS adresidir. Next.js, crownpro sitesinin yayın API’sini
+her istekte okur. CMS kapalıysa sağlık kontrolü başarısız olur. Taslaklar sunulmaz.
+
+Ortak panelde CrownPro’yu seçin. Firma ve mesai bilgileri üç dilde ortaktır. Ana sayfa, tanıtım,
+iletişim ve hizmet kayıtlarını dil bazında düzenleyin. Hizmetler için üç dilde aynı kodu kullanın.
+Kaydet taslak oluşturur. Yayınla değişikliği yeni isteklere açar. Görsel seçilmezse paketli fotoğraf kullanılır.
+Arayüz etiketleri, gizlilik metni, bazı kurumsal bölümler ve varsayılan görseller kaynak kodda kalır.
+İlk kurulumda CMS yedeklenir ve 34 kayıt tek işlemde eklenir. Sonraki yayınlar kayıtları değiştirmez.
+Caddy alan adı bloğu ilk kurulumda eklenir. Sonraki yapılandırma değişiklikleri ayrıca uygulanmalıdır.
+Başarısız geçişte önceki imaj geri yüklenir. DNS geçişini geri almak için eski web kayıtlarını saklayın.
+
+## CMS kapalıyken yerel içerik ekleme
 
 Aynı slug ile üç dilde Markdown dosyası oluşturun:
 
@@ -78,7 +93,7 @@ npm run optimize:images
 Bu komut kullanılan JPEG/PNG dosyalarını en fazla 1920 px olacak şekilde WebP’ye dönüştürür,
 kod/içerik yollarını günceller ve dönüştürdüğü orijinalleri kaldırır. Kullanılmayan dosyaları silmez.
 
-## Vercel dağıtımı
+## CMS olmadan Vercel dağıtımı
 
 Vercel projesinde **Next.js** preset’i, `npm ci` kurulum komutu ve `npm run build`
 derleme komutu kullanılır. Output Directory varsayılan bırakılır; ortam değişkeni gerekmez.
@@ -93,7 +108,7 @@ Query parametreleri yönlendirmede korunur.
 
 ## İletişim ve kişisel veri
 
-Form sunucu endpoint’ine POST etmez ve mesajı diske kaydetmez. Kullanıcının e-posta
+WhatsApp seçildiğinde ad, konu ve mesaj WhatsApp’a aktarılır. Gönderimi kullanıcı tamamlar. E-posta seçeneğinde form sunucu endpoint’ine POST etmez ve mesajı diske kaydetmez. Kullanıcının e-posta
 uygulamasında doldurulmuş bir taslak açar; gönderim kullanıcı tarafından o uygulamada yapılır.
 E-posta uygulaması açılmadığında doğrudan e-posta ve telefon bağlantıları kullanılabilir.
 Formun açılması mesajın gönderildiği anlamına gelmez; arayüz bunu açıkça belirtir.

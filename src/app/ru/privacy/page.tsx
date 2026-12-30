@@ -1,3 +1,4 @@
+import { business } from '@/lib/cms'
 import { getAlternates } from '@/lib/i18n'
 import { Metadata } from 'next'
 import { PageMasthead } from '@/components/layout/PageMasthead'
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function RuPrivacyPage() {
+export default async function RuPrivacyPage() {
+  const company = await business()
   return (
     <>
       <PageMasthead locale="ru" section="privacy" title="Политика конфиденциальности" />
@@ -30,7 +32,7 @@ export default function RuPrivacyPage() {
             <h2 className="text-xl font-bold text-gray-800">2. Собираемые данные</h2>
             <h3 className="font-semibold text-gray-700">Контактная форма</h3>
             <p className="text-gray-600 leading-relaxed">
-              Имя, адрес электронной почты, необязательный номер телефона, тема и сообщение из формы используются для создания черновика в вашем почтовом приложении. Форма не отправляет эти данные на сервер сайта и не сохраняет их в файл. Если вы отправите черновик в почтовом приложении, мы получим сообщение и используем его для ответа на ваш запрос.
+              Имя, адрес электронной почты, необязательный номер телефона, тема и сообщение из формы используются для создания черновика в вашем почтовом приложении. Форма не отправляет эти данные на сервер сайта и не сохраняет их в файл. Если вы отправите черновик в почтовом приложении, мы получим сообщение и используем его для ответа на ваш запрос. Если вы выберете WhatsApp, имя, тема и сообщение передаются в WhatsApp для создания черновика. Отправку вы подтверждаете в приложении.
             </p>
             <h3 className="font-semibold text-gray-700 mt-4">IP-адрес</h3>
             <p className="text-gray-600 leading-relaxed">
@@ -88,7 +90,7 @@ export default function RuPrivacyPage() {
               <li>Право на возражение против обработки</li>
             </ul>
             <p className="text-gray-600 leading-relaxed">
-              Для реализации своих прав обращайтесь: <a href="mailto:ruzgarozdemir@crownprotr.com" className="text-[#37543d] hover:underline">ruzgarozdemir@crownprotr.com</a>
+              Для реализации своих прав обращайтесь: <a href={`mailto:${company.email}`} className="text-[#37543d] hover:underline">{company.email}</a>
             </p>
           </section>
 
@@ -96,8 +98,8 @@ export default function RuPrivacyPage() {
             <h2 className="text-xl font-bold text-gray-800">6. Контакты</h2>
             <p className="text-gray-600 leading-relaxed">
               CrownPro — Muratpaşa, Анталья, Турция<br />
-              Email: <a href="mailto:ruzgarozdemir@crownprotr.com" className="text-[#37543d] hover:underline">ruzgarozdemir@crownprotr.com</a><br />
-              Тел.: <a href="tel:+905511672228" className="text-[#37543d] hover:underline">+90 551 167 22 28</a>
+              Email: <a href={`mailto:${company.email}`} className="text-[#37543d] hover:underline">{company.email}</a><br />
+              Тел.: <a href={company.tel} className="text-[#37543d] hover:underline">{company.display}</a>
             </p>
           </section>
         </div>

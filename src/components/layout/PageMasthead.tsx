@@ -1,3 +1,4 @@
+import { business } from '@/lib/cms'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Logo } from '@/components/ui/Logo'
@@ -24,7 +25,7 @@ export function PageMasthead({ locale, section, title, children, image, position
   return (
     <header className={image ? 'masthead' : 'masthead masthead-plain'}>
       {image && <div className="masthead-photo">
-        <Image src={image} alt="" fill priority sizes="(max-width: 720px) 100vw, 63vw" style={{ objectPosition: position }} />
+        <Image unoptimized={image.startsWith('/media/')} src={image} alt="" fill priority sizes="(max-width: 720px) 100vw, 63vw" style={{ objectPosition: position }} />
       </div>}
       <div className="inner-wrap masthead-nav">
         <Link href={localePath(locale)} aria-label={t.footer.home}><Logo variant="white" width={136} /></Link>
@@ -43,18 +44,19 @@ export function PageMasthead({ locale, section, title, children, image, position
   )
 }
 
-export function ContactBand({ locale, title, children, message }: {
+export async function ContactBand({ locale, title, children, message }: {
   locale: Locale
   title: string
   children: React.ReactNode
   message: string
 }) {
+  const company = await business()
   return (
     <section className="contact-band">
       <div className="inner-wrap contact-band-inner">
         <div><h2>{title}</h2><p>{children}</p></div>
         <div className="contact-band-actions">
-          <a href="tel:+905511672228">+90 551 167 22 28 ↗</a>
+          <a href={company.tel}>{company.display} ↗</a>
           <Link className="editorial-link" href={localePath(locale, '/contact')}>{message} ↗</Link>
         </div>
       </div>

@@ -7,7 +7,9 @@ import type { Locale } from '@/lib/translations'
 
 const photos = ['dd1d9fab-968d-46c5-b071-ed347f55efa6', 'IMG_1378', 'IMG_2058']
 
-export function HeroSlider({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function HeroSlider({ locale, children, images, captions }: {
+  locale: Locale; children: ReactNode; images?: (string | undefined)[]; captions?: string[]
+}) {
   const copy = homeCopy[locale]
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
@@ -37,15 +39,15 @@ export function HeroSlider({ locale, children }: { locale: Locale; children: Rea
     <section className="hero" aria-labelledby="hero-title">
       <div className="landscape" role="group" aria-label={copy.gallery}>
         {photos.map((file, i) => (
-          <Image key={file} src={'/new_images/' + file + '.webp'} width={1200} height={1600}
-            sizes="(max-width: 760px) 100vw, 73vw" priority={i === 0} alt={copy.captions[i]}
+          <Image key={file} unoptimized={!!images?.[i]} src={images?.[i] ?? '/new_images/' + file + '.webp'} width={1200} height={1600}
+            sizes="(max-width: 760px) 100vw, 73vw" priority={i === 0} alt={captions?.[i] ?? copy.captions[i]}
             aria-hidden={i !== index} className={i === index ? 'scene current' : 'scene'} />
         ))}
       </div>
       {children}
       <div className="gallery-bar wrap">
         <div className="photo-note" aria-live={playing ? 'off' : 'polite'}>
-          <span id="count">0{index + 1} / 03</span><span>{copy.captions[index]}</span>
+          <span id="count">0{index + 1} / 03</span><span>{captions?.[index] ?? copy.captions[index]}</span>
         </div>
         <div className="controls">
           <button type="button" aria-label={playing ? copy.pause : copy.play} onClick={() => setPlaying(!playing)}>{playing ? 'Ⅱ' : '▶'}</button>

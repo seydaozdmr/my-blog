@@ -1,3 +1,4 @@
+import { business, cms, media } from '@/lib/cms'
 import Image from 'next/image'
 import Link from 'next/link'
 import { HeroSlider } from '@/components/hero/HeroSlider'
@@ -16,7 +17,14 @@ const featured = [
 
 export async function HomePage({ locale }: { locale: Locale }) {
   const t = getT(locale)
-  const copy = homeCopy[locale]
+  const company = await business()
+  const home = (await cms())?.[`home-${locale}`][0]
+  const copy = home ? {
+    ...homeCopy[locale], headline: [home.title, home.accent], lead: home.lead,
+    teamTitle: [home.team, home.teamAccent], teamBody: home.teamBody, visit: home.visit,
+    contactTitle: [home.cta, home.ctaAccent], services: [home.feature1, home.feature2, home.feature3],
+    descriptions: [home.summary1, home.summary2, home.summary3],
+  } : homeCopy[locale]
   const services = await getAllServices(locale)
   const selected = featured.flatMap(({ slug, image, width }, i) => {
     const service = services.find(item => item.slug === slug && !item.comingSoon)
@@ -30,20 +38,24 @@ export async function HomePage({ locale }: { locale: Locale }) {
         <header className="wrap">
           <Link className="brand" href={localePath(locale)} aria-label={t.footer.home}><Logo variant="white" width={144} /></Link>
           <nav aria-label={t.footer.quickLinks}><a href="#hizmetler">{t.footer.services}</a><a href="#ekip">{copy.team}</a></nav>
-          <a className="header-link" href="#iletisim">{copy.contact}<span aria-hidden="true">↗</span></a>
+          <a className="header-link" href={company.tel}>{t.productList.callNow}<span aria-hidden="true">↗</span></a>
         </header>
-        <HeroSlider locale={locale}>
+        <HeroSlider locale={locale} images={[media(home?.photo1), media(home?.photo2), media(home?.photo3)]}
+          captions={home && [home.caption1, home.caption2, home.caption3]}>
           <div className="hero-content wrap">
             <p className="place"><span aria-hidden="true" />{t.hero.tagline}</p>
             <h1 id="hero-title">{copy.headline[0]}<br /><em>{copy.headline[1]}</em></h1>
             <p className="lead">{copy.lead}</p>
-            <a className="action" href="#hizmetler">{copy.discover}<span aria-hidden="true">↓</span></a>
+            <div className="hero-actions">
+              <a className="action" href={company.whatsapp}>WhatsApp <span aria-hidden="true">↗</span></a>
+              <a className="discover-link" href="#hizmetler">{copy.discover} ↓</a>
+            </div>
           </div>
         </HeroSlider>
       </div>
       <dl className="facts wrap">
-        <div><dt>{locale === 'ru' ? 'Года опыта' : t.stats.experience}</dt><dd>4</dd></div>
-        <div><dt>{t.stats.projects}</dt><dd>500<span>+</span></dd></div>
+        <div><dt>{locale === 'ru' ? 'Года опыта' : t.stats.experience}</dt><dd>{company.experience}</dd></div>
+        <div><dt>{t.stats.projects}</dt><dd>{company.projects}<span>+</span></dd></div>
         <div><dt>{t.stats.emergency}</dt><dd>{locale === 'tr' ? '7' : '24'}<span>/</span>{locale === 'tr' ? '24' : '7'}</dd></div>
       </dl>
       <section id="hizmetler" className="services wrap">
@@ -76,13 +88,13 @@ export async function HomePage({ locale }: { locale: Locale }) {
             <h2>{copy.teamTitle[0]} <em>{copy.teamTitle[1]}</em></h2>
             <p>{copy.teamBody}</p><Link className="ink-link" href={localePath(locale, '/about')}>{copy.teamLink} ↗</Link>
           </div>
-          <figure><Image src="/new_images/IMG_2053.webp" alt={copy.teamLabel} width={1440} height={1920} sizes="(max-width: 760px) 90vw, 43vw" /></figure>
+          <figure><Image unoptimized={!!media(home?.teamPhoto)} src={media(home?.teamPhoto) ?? "/new_images/IMG_2053.webp"} alt={copy.teamLabel} width={1440} height={1920} sizes="(max-width: 760px) 90vw, 43vw" /></figure>
         </div>
       </section>
       <section id="iletisim" className="home-contact">
         <div className="wrap foot-inner">
           <div><p className="kicker">{copy.visit}</p><h2>{copy.contactTitle[0]} <em>{copy.contactTitle[1]}</em></h2></div>
-          <div className="contact"><a href="tel:+905511672228">+90 551 167 22 28 ↗</a><Link className="ink-link" href={localePath(locale, '/contact')}>{t.footer.contactLink} ↗</Link></div>
+          <div className="contact"><a href={company.tel}>{company.display} ↗</a><Link className="ink-link" href={localePath(locale, '/contact')}>{t.footer.contactLink} ↗</Link></div>
         </div>
       </section>
     </div>

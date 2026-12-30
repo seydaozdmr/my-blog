@@ -1,21 +1,25 @@
+import { business, cms, media } from '@/lib/cms'
 import { PageMasthead } from '@/components/layout/PageMasthead'
 import { FaMapMarkerAlt, FaPhone, FaEnvelope, FaClock } from 'react-icons/fa'
 import ContactForm from '@/components/contact/ContactForm'
-import { contactCopy, contactEmail } from '@/lib/contact'
+import { contactCopy } from '@/lib/contact'
 import type { Locale } from '@/lib/translations'
 
-export function ContactPage({ locale }: { locale: Locale }) {
+export async function ContactPage({ locale }: { locale: Locale }) {
+  const company = await business()
+  const info = (await cms())?.[`info-${locale}`][0]
+  const contactEmail = company.email
   const t = contactCopy[locale]
   const items = [
-    { Icon: FaMapMarkerAlt, label: t.address, content: <p>{t.location}</p> },
-    { Icon: FaPhone, label: t.phone, content: <a href="tel:+905511672228">+90 (551) 167 22 28</a> },
+    { Icon: FaMapMarkerAlt, label: t.address, content: <p>{info?.address ?? t.location}</p> },
+    { Icon: FaPhone, label: t.phone, content: <a href={company.tel}>{company.display}</a> },
     { Icon: FaEnvelope, label: t.email, content: <a className="break-all" href={`mailto:${contactEmail}`}>{contactEmail}</a> },
-    { Icon: FaClock, label: t.hours, content: <><p>{t.weekdays}</p><p>{t.saturday}</p></> },
+    { Icon: FaClock, label: t.hours, content: <><p>{t.daily} · {company.opens} – {company.closes}</p></> },
   ]
   return (
     <>
-      <PageMasthead locale={locale} section="contact" title={t.title} image="/new_images/IMG_2058.webp" position="50% 43%">
-        {t.subtitle}
+      <PageMasthead locale={locale} section="contact" title={info?.contactTitle ?? t.title} image={media(info?.contactPhoto) ?? "/new_images/IMG_2058.webp"} position="50% 43%">
+        {info?.contactIntro ?? t.subtitle}
       </PageMasthead>
       <section className="inner-wrap contact-page">
         <div className="contact-layout">
@@ -34,7 +38,7 @@ export function ContactPage({ locale }: { locale: Locale }) {
             </div>
             <div className="contact-form-panel">
               <h3 className="text-2xl font-semibold mb-6">{t.formTitle}</h3>
-              <ContactForm locale={locale} />
+              <ContactForm locale={locale} email={company.email} whatsapp={company.whatsapp} />
             </div>
           </div>
           <div className="mt-12 border-t border-stone-300 pt-8">

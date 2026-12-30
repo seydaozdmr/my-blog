@@ -1,0 +1,11 @@
+*
+!package*.json
+!src
+!public
+!scripts
+!*.config.*
+!tsconfig.json
+!next-env.d.ts
+!deploy
+public/og
+src/content/messages
