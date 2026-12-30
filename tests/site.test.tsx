@@ -39,6 +39,7 @@ describe('localized site', () => {
       headers: { cookie: 'NEXT_LOCALE=en', 'accept-language': 'en' },
     }))
     expect(response.headers.get('location')).toBeNull()
+    expect(response.cookies.get('NEXT_LOCALE')?.value).toBe('tr')
   })
 
   it('keeps query strings on language redirects and respects explicit preferences', () => {
