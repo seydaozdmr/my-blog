@@ -22,7 +22,9 @@ docker run --rm --network none -v /opt/site-cms/production/crown-key:/run/key:ro
 status=$(docker exec "$cms" node --input-type=module -e '
   const r = await fetch("http://127.0.0.1:8787/api/v1/sites/crownpro", { signal: AbortSignal.timeout(5000), redirect: "manual" })
   const content = r.status === 200 ? (await r.json()).content : null
-  const ready = content && ["tr","en","ru"].every(lang => ["ui","blog","journal"].every(group => Array.isArray(content[group+"-"+lang])))
+  const ready = content && ["tr","en","ru"].every(lang =>
+    ["ui","blog","journal"].every(group => Array.isArray(content[group+"-"+lang])) &&
+    content["journal-"+lang][0]?.filters)
   console.log(r.status === 200 && !ready ? 299 : r.status)')
 if [ "$status" != 200 ] && [ "$status" != 299 ] && [ "$status" != 404 ]; then
   echo "CMS unavailable ($status), keeping the existing container"
