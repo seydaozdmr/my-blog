@@ -36,6 +36,14 @@ if [ "$status" != 200 ]; then
   docker run --rm --network none "$image" cat seed.json |
     docker exec -i "$cms" node --input-type=module -e "$(cat deploy/import.mjs)"
 fi
+# Require the tenant-aware CMS before exposing the same-origin panel.
+docker exec "$cms" node --input-type=module -e '
+  import { get } from "node:http"
+  get("http://127.0.0.1:8787/admin/", {headers:{host:"antalyaagacbudama.com"},signal:AbortSignal.timeout(5000)}, async res => {
+    let html = ""
+    for await (const chunk of res) html += chunk
+    if (res.statusCode !== 200 || !html.includes("<title>CrownPro")) process.exit(1)
+  })'
 changed=0
 rollback() {
   trap - ERR
@@ -62,12 +70,13 @@ python3 - "$backup" > "$candidate" <<'END'
 from pathlib import Path
 import sys
 original = Path(sys.argv[1]).read_bytes()
-old = Path('deploy/Caddyfile.v1').read_bytes()
+previous = [Path('deploy/Caddyfile.' + version).read_bytes() for version in ('v1', 'v2')]
+matches = [block for block in previous if original.count(block) == 1]
 new = Path('deploy/Caddyfile').read_bytes()
 if original.count(new) == 1:
     result = original
-elif original.count(old) == 1:
-    result = original.replace(old,new,1)
+elif len(matches) == 1:
+    result = original.replace(matches[0],new,1)
 elif b'antalyaagacbudama.com' not in original and b'# CrownPro' not in original:
     result = original + new
 else:

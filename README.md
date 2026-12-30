@@ -49,7 +49,7 @@ Hakkımızda ve gizlilik politikası gibi uzun metinler dil başına ilgili sayf
 CMS_ORIGIN yalnızca sunucunun özel ağındaki Site CMS adresidir. Next.js, crownpro sitesinin yayın API’sini
 her istekte okur. CMS kapalıysa sağlık kontrolü başarısız olur. Taslaklar sunulmaz.
 
-Ortak panelde CrownPro’yu seçin. Firma ve mesai bilgileri üç dilde ortaktır. Ana sayfa, tanıtım,
+CrownPro yönetimi https://antalyaagacbudama.com/admin/ adresinde açılır. Ortak CMS hesabınızla bu alanda ayrı oturum açın. Firma ve mesai bilgileri üç dilde ortaktır. Ana sayfa, tanıtım,
 iletişim ve hizmet kayıtlarını dil bazında düzenleyin. Hizmetler için üç dilde aynı kodu kullanın.
 Bir dilin ana sayfası yayından kaldırılırsa ziyaretçiler o dilin hizmet listesine yönlendirilir. Kaydet taslak oluşturur. Yayınla değişikliği yeni isteklere açar. Görsel seçilmezse paketli fotoğraf kullanılır.
 Menü, alt bilgi, görseller, kurumsal bölümler, SEO, gizlilik ve form alanları panelden değişir.
