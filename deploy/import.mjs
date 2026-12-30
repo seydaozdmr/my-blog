@@ -10,7 +10,7 @@ for (const row of entries) {
     fields: row.fields, revision: 0, action: 'publish',
   }).fields
 }
-if (entries.length !== 46) throw Error('Unexpected initial record count')
+if (entries.length !== 49 || entries.some(row => row.collection.startsWith('blog-'))) throw Error('Unexpected initial record count')
 const { db } = openStore(process.env.CMS_DB)
 db.exec('BEGIN IMMEDIATE')
 try {

@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { cms } from './cms'
 import { contactCopy, type FormCopy } from './contact'
 import { getT, type Locale } from './translations'
+import journalCopy from './journal.json'
 import copy from './editorial.json'
 
 export const editorial = cache(async (locale: Locale) => {
@@ -23,5 +24,6 @@ export const editorial = cache(async (locale: Locale) => {
       if (typeof override === 'string') Object.assign(entries, { [key]: override })
     }
   }
-  return { about, privacy, form, labels }
+  const journal = { ...journalCopy[locale], ...data?.[`journal-${locale}`]?.[0] }
+  return { about, privacy, form, labels, journal }
 })

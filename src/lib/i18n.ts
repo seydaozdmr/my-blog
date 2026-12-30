@@ -40,6 +40,7 @@ export function socialImages(locale: Locale, slug = 'home') {
 export type ServiceIndex = Partial<Record<Locale, string[]>>
 
 export function translatedPath(locale: Locale, pathname: string, index?: ServiceIndex) {
+  if (pathname.startsWith('/blog/') && index?.[locale] && !index[locale].includes(pathname)) return '/blog'
   const slug = pathname === '/' ? '/' : /^\/products\/([^/]+)$/.exec(pathname)?.[1]
   return slug && index?.[locale] && !index[locale].includes(slug) ? '/products' : pathname
 }
@@ -48,7 +49,11 @@ export function publishedAlternates(locale: Locale, pathname: string, index?: Se
   const { canonical, languages } = getAlternates(locale, pathname)
   return {
     canonical,
-    languages: Object.fromEntries(Object.entries(languages).filter(([key]) =>
-      translatedPath(key === 'x-default' ? 'tr' : key as Locale, pathname, index) === pathname)),
+    languages: Object.fromEntries(Object.entries(languages).filter(([key]) => {
+      const lang = key === 'x-default' ? 'tr' : key as Locale
+      // Empty journals stay navigable, but have no indexable translation yet.
+      if (pathname === '/blog' && index) return index[lang]?.some(path => path.startsWith('/blog/'))
+      return translatedPath(lang, pathname, index) === pathname
+    })),
   }
 }

@@ -10,10 +10,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url)
   }
 
-  // A shared service URL identifies a specific published language.
+  // A shared blog or service URL identifies a specific published language.
   // Keep it for subsequent navigation as well, even if translations are drafts.
   const locale = getPathLocale(pathname)
-  if (locale !== 'tr' || /^\/products\/[^/]+\/?$/.test(pathname)) {
+  if (locale !== 'tr' || pathname === '/blog' || /^\/(?:products|blog)\/[^/]+\/?$/.test(pathname)) {
     const response = NextResponse.next()
     const prefetch = request.headers.has('next-router-prefetch') ||
       ['purpose', 'sec-purpose'].some(key => request.headers.get(key)?.includes('prefetch'))

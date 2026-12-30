@@ -1,0 +1,41 @@
+{
+  "tr": {
+    "menu": "Blog",
+    "title": "Ağaç bakım günlüğü",
+    "intro": "Antalya’da ağaç bakımı, budama ve mevsimlere göre değişen bahçe işleri üzerine saha notları.",
+    "empty": "Henüz yazı yayımlanmadı.",
+    "services": "Hizmetleri keşfet",
+    "read": "Yazıyı oku",
+    "back": "Tüm yazılar",
+    "more": "Diğer yazılar",
+    "search": "Yazılarda ara",
+    "noMatch": "Aramanızla eşleşen yazı bulunamadı.",
+    "clear": "Aramayı temizle"
+  },
+  "en": {
+    "menu": "Blog",
+    "title": "Tree care journal",
+    "intro": "Field notes on tree care, pruning and seasonal work in Antalya’s gardens.",
+    "empty": "No posts have been published yet.",
+    "services": "Explore our services",
+    "read": "Read article",
+    "back": "All articles",
+    "more": "More articles",
+    "search": "Search articles",
+    "noMatch": "No articles match your search.",
+    "clear": "Clear search"
+  },
+  "ru": {
+    "menu": "Блог",
+    "title": "Дневник арбориста",
+    "intro": "Заметки об уходе за деревьями, обрезке и сезонных работах в садах Антальи.",
+    "empty": "Публикаций пока нет.",
+    "services": "Наши услуги",
+    "read": "Читать статью",
+    "back": "Все статьи",
+    "more": "Другие статьи",
+    "search": "Поиск по статьям",
+    "noMatch": "По вашему запросу ничего не найдено.",
+    "clear": "Очистить поиск"
+  }
+}

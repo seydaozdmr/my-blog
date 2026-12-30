@@ -23,7 +23,7 @@ const pages = new Map(await Promise.all(filenames.map(async filename => {
 const expectedPages = []
 for (const locale of locales) {
   const prefix = locale === 'tr' ? '' : `/${locale}`
-  for (const route of ['', '/about', '/contact', '/products', '/privacy']) expectedPages.push(`${prefix}${route}` || '/')
+  for (const route of ['', '/about', '/contact', '/products', '/privacy', '/blog']) expectedPages.push(`${prefix}${route}` || '/')
   const directory = `src/content/services/${locale}`
   for (const filename of await fs.readdir(directory)) {
     if (!filename.endsWith('.md')) continue

@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
+import journal from '../src/lib/journal.json' with { type: 'json' }
 import editorial from '../src/lib/editorial.json' with { type: 'json' }
 import { dict } from '../src/lib/translations.ts'
 import matter from 'gray-matter'
@@ -25,6 +26,19 @@ collection('settings', 'Firma ve mesai', [
 
 for (const lang of ['tr', 'en', 'ru']) {
   const h = homeCopy[lang], c = contactCopy[lang], prefix = lang.toUpperCase() + ' · '
+  const seo = [['seoTitle','SEO başlığı','text',false],['seoDescription','SEO açıklaması','textarea',false],['seoImage','Paylaşım görseli','image',false]]
+  collection('blog-'+lang, prefix+'Blog yazıları', [
+    ['title','Başlık'], ['summary','Kısa özet','textarea'], ['postDate','Yazı tarihi'],
+    ['category','Kategori','text',false], ['author','Yazar','text',false],
+    ['body','Yazı (Markdown, ara başlık için ## kullanın)','textarea'],
+    ['cover','Kapak fotoğrafı','image',false], ...seo,
+  ], false)
+  collection('journal-'+lang, prefix+'Blog sayfası', [
+    ['menu','Menü etiketi'], ['title','Sayfa başlığı'], ['intro','Giriş','textarea'],
+    ['empty','Henüz yazı yok mesajı'], ['services','Hizmetler bağlantısı'], ['read','Okuma bağlantısı'],
+    ['back','Listeye dön'], ['more','Diğer yazılar'], ['search','Arama etiketi'], ['noMatch','Sonuç yok mesajı'],
+    ['clear','Aramayı temizle'], ['cover','Sayfa kapağı','image',false], ...seo,
+  ])(journal[lang])
   const extra = {}, fields = []
   for (let i = 1; i <= 3; i++) {
     fields.push(['photo' + i, 'Slayt ' + i, 'image', false], ['caption' + i, 'Fotoğraf açıklaması ' + i],

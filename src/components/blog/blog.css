@@ -1,0 +1,27 @@
+.journal { padding-block: clamp(44px,6vw,90px); overflow-wrap:anywhere }
+.journal-empty { display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; border-block:1px solid #172c2238; padding-block:36px }
+.journal-empty p { font:italic 400 clamp(28px,3vw,46px)/1.18 Georgia,serif; letter-spacing:-.03em }
+.journal-empty a, .journal-search button { color:#355441 }
+.journal-search { display:flex; align-items:center; gap:24px; margin-bottom:36px; flex-wrap:wrap }
+.journal-search input { background:transparent; color:var(--pine); width:min(100%,28rem); padding:12px 0; border-bottom:1px solid #627464 }
+.journal-search input::placeholder { color:#485a49 }
+.journal-search button { text-decoration:underline }
+.journal-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(38px,5vw,72px) 5% }
+.journal-cards a { display:block }
+.journal-photo { position:relative; aspect-ratio:1.62; overflow:hidden; background:#d3d7c9 }
+.journal-photo img { object-fit:cover; object-position:50% 40% }
+.journal-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 20px; margin-block:22px 14px; color:#55604f; font-size:.88rem }
+.journal-meta span:first-child { font-size:.78rem; font-weight:700; letter-spacing:.07em; color:#77502b }
+.journal-cards h2 { font:400 clamp(29px,3.1vw,48px)/1.1 Georgia,serif; letter-spacing:-.035em; text-wrap:balance }
+.journal-cards p { color:#405045; line-height:1.65; max-width:55ch; margin-block:16px }
+.journal-cards a:hover h2 { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.12em }
+.journal-story .journal-meta { border-bottom:1px solid #172c2238; padding-bottom:22px; margin-bottom:30px }
+.journal-story .masthead h1 { font-size:clamp(37px,5vw,78px); max-width:23ch }
+.journal-story .reading-text :is(pre,table) { display:block; overflow:auto }
+.journal-story .reading-text blockquote { border-left:3px solid #977141; padding-left:20px; font:italic 1.4rem/1.45 Georgia,serif }
+.journal-more { border-top:1px solid #172c2238 }
+.journal-more > h2 { margin-bottom:32px }
+@media(max-width:720px) {
+  .journal-cards { grid-template-columns:minmax(0,1fr) }
+  .journal-empty { padding-block:26px }
+}
