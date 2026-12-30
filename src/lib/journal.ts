@@ -41,13 +41,15 @@ export function parseFilters(query: Query, parts: string[] = []): Filters {
   }
 }
 
-export function filterUrl(base: string, f: Filters) {
+type FacetIndex = Record<'kategori' | 'etiket' | 'arsiv', { has: (value: string) => boolean }>
+
+export function filterUrl(base: string, f: Filters, index?: FacetIndex) {
   const params = new URLSearchParams()
   let path = ''
   for (const key of ['kategori', 'etiket', 'arsiv'] as const) {
     const value = f[key]
     if (!value) continue
-    if (!path && /^[\p{L}\p{N}-]+$/u.test(value)) {
+    if (!path && (!index || index[key].has(value)) && /^[\p{L}\p{N}-]+$/u.test(value)) {
       path = '/' + key + '/' + (key === 'arsiv' ? value.replace('-', '/') : encodeURIComponent(value))
     } else params.set(key, value)
   }

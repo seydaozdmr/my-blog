@@ -20,6 +20,11 @@ describe('Blog discovery', () => {
     for (const date of [undefined, '2026-13-01', '2026-02-29', '2026-12']) expect(archiveMonth(date)).toBe('')
     expect(archiveMonth('2024-02-29')).toBe('2024-02')
   })
+  it('keeps unknown query filters out of canonical paths when changing sort order', () => {
+    const index = { kategori: new Set(['bakim']), etiket: new Set(['cam']), arsiv: new Set<string>() }
+    const f = parseFilters({ kategori: 'missing', etiket: 'cam', sira: 'eski' })
+    expect(filterUrl('/blog', f, index)).toBe('/blog/etiket/cam?kategori=missing&sira=eski')
+  })
   it('combines categories, tags, body search and archive, preserving an encoded URL', () => {
     const f = parseFilters({ ara: 'igne bahçe', etiket: 'cam', arsiv: '2026-12' }, ['kategori', 'agac-bakimi'])
     expect(filterUrl('/blog', f)).toBe('/blog/kategori/agac-bakimi?etiket=cam&arsiv=2026-12&ara=igne+bah%C3%A7e')

@@ -52,7 +52,8 @@ export async function Explore({ items, locale, copy, query, parts: rawParts = []
     notFound()
   const { page, pages, popular } = selectPosts(items, locale, f, await counts(locale))
   if (f.sayfa > 1 && f.sayfa > pages) notFound()
-  const url = (patch: Partial<Filters>) => filterUrl(base, { ...f, sayfa: 1, ...patch })
+  const index = { kategori: topics, etiket: tags, arsiv: months }
+  const url = (patch: Partial<Filters>) => filterUrl(base, { ...f, sayfa: 1, ...patch }, index)
   const facet = (key: 'kategori' | 'arsiv' | 'etiket', value: string, title: string, count?: number) => {
     const active = f[key] === value
     return (
