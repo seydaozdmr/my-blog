@@ -1,3 +1,4 @@
+import { editorial } from '@/lib/editorial'
 import { redirect } from 'next/navigation'
 import { business, cms, media } from '@/lib/cms'
 import Image from 'next/image'
@@ -7,7 +8,7 @@ import { Logo } from '@/components/ui/Logo'
 import { localePath } from '@/lib/i18n'
 import { homeCopy } from '@/lib/homeCopy'
 import { getAllServices } from '@/lib/mdUtils'
-import { getT, type Locale } from '@/lib/translations'
+import { type Locale } from '@/lib/translations'
 import '../../../public/tirmanis/anasayfa.css'
 
 const featured = [
@@ -17,21 +18,28 @@ const featured = [
 ]
 
 export async function HomePage({ locale }: { locale: Locale }) {
-  const t = getT(locale)
+  const { labels: t, about } = await editorial(locale)
   const company = await business()
   const snapshot = await cms()
   const home = snapshot?.[`home-${locale}`][0]
   if (snapshot && !home) redirect(localePath(locale, '/products'))
   const copy = home ? {
-    ...homeCopy[locale], headline: [home.title, home.accent], lead: home.lead,
+    ...homeCopy[locale],
+    team: home.teamMenu ?? homeCopy[locale].team, discover: home.discover ?? homeCopy[locale].discover,
+    teamLabel: home.teamLabel ?? homeCopy[locale].teamLabel, teamLink: home.teamLink ?? homeCopy[locale].teamLink,
+    expertise: [home.expertise ?? homeCopy[locale].expertise[0], home.expertiseAccent ?? homeCopy[locale].expertise[1]],
+    headline: [home.title, home.accent], lead: home.lead,
     teamTitle: [home.team, home.teamAccent], teamBody: home.teamBody, visit: home.visit,
     contactTitle: [home.cta, home.ctaAccent], services: [home.feature1, home.feature2, home.feature3],
     descriptions: [home.summary1, home.summary2, home.summary3],
   } : homeCopy[locale]
   const services = await getAllServices(locale)
   const selected = featured.flatMap(({ slug, image, width }, i) => {
+    const slot = (i+1) as 1|2|3
+    slug = home?.[`featuredSlug${slot}`] || slug
+    const custom = media(home?.[`featuredImage${slot}`])
     const service = services.find(item => item.slug === slug && !item.comingSoon)
-    return service ? [{ slug, image, width, title: copy.services[i], description: copy.descriptions[i], link: service.title }] : []
+    return service ? [{ slug, image, custom, width, title: copy.services[i], description: copy.descriptions[i], link: service.title }] : []
   })
 
   return (
@@ -44,22 +52,23 @@ export async function HomePage({ locale }: { locale: Locale }) {
           <a className="header-link" href={company.tel}>{t.productList.callNow}<span aria-hidden="true">↗</span></a>
         </header>
         <HeroSlider locale={locale} images={[media(home?.photo1), media(home?.photo2), media(home?.photo3)]}
+          controls={home && {gallery:home.gallery,play:home.play,pause:home.pause,previous:home.previous,next:home.next}}
           captions={home && [home.caption1, home.caption2, home.caption3]}>
           <div className="hero-content wrap">
             <p className="place"><span aria-hidden="true" />{t.hero.tagline}</p>
             <h1 id="hero-title">{copy.headline[0]}<br /><em>{copy.headline[1]}</em></h1>
             <p className="lead">{copy.lead}</p>
             <div className="hero-actions">
-              <a className="action" href={company.whatsapp}>WhatsApp <span aria-hidden="true">↗</span></a>
+              <a className="action" href={company.whatsapp}>{home?.whatsapp ?? 'WhatsApp'} <span aria-hidden="true">↗</span></a>
               <a className="discover-link" href="#hizmetler">{copy.discover} ↓</a>
             </div>
           </div>
         </HeroSlider>
       </div>
       <dl className="facts wrap">
-        <div><dt>{locale === 'ru' ? 'Года опыта' : t.stats.experience}</dt><dd>{company.experience}</dd></div>
-        <div><dt>{t.stats.projects}</dt><dd>{company.projects}<span>+</span></dd></div>
-        <div><dt>{t.stats.emergency}</dt><dd>{locale === 'tr' ? '7' : '24'}<span>/</span>{locale === 'tr' ? '24' : '7'}</dd></div>
+        <div><dt>{about.stat2}</dt><dd>{company.experience}</dd></div>
+        <div><dt>{about.stat1}</dt><dd>{company.projects}<span>+</span></dd></div>
+        <div><dt>{about.stat3}</dt><dd>{about.number3}</dd></div>
       </dl>
       <section id="hizmetler" className="services wrap">
         <div className="section-heading">
@@ -68,14 +77,14 @@ export async function HomePage({ locale }: { locale: Locale }) {
         </div>
         <div className="service-grid interactive native-services">
           <div className="service-plate" aria-hidden="true">
-            {selected[0] && <Image src={'/new_images/' + selected[0].image + '.webp'} alt="" width={selected[0].width} height={1920} sizes="45vw" />}
+            {selected[0] && <Image unoptimized={!!selected[0].custom} src={selected[0].custom ?? '/new_images/' + selected[0].image + '.webp'} alt="" width={selected[0].width} height={1920} sizes="45vw" />}
           </div>
           <div className="service-list">
             {selected.map((service, index) => (
               <details key={service.slug} name="bakim" open={index === 0}>
                 <summary>{service.title}<span className="toggle" aria-hidden="true" /></summary>
                 <div className="service-body">
-                  <Image src={'/new_images/' + service.image + '.webp'} alt={service.title} width={service.width} height={1920} sizes="(max-width: 760px) 90vw, 45vw" />
+                  <Image unoptimized={!!service.custom} src={service.custom ?? '/new_images/' + service.image + '.webp'} alt={service.title} width={service.width} height={1920} sizes="(max-width: 760px) 90vw, 45vw" />
                   <p>{service.description}</p>
                   <Link className="ink-link" href={localePath(locale, '/products/' + service.slug)}>{service.link} ↗</Link>
                 </div>

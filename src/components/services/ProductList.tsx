@@ -5,14 +5,15 @@ import type { IService } from '@/types/service'
 import { getT, type Locale } from '@/lib/translations'
 
 interface ProductListProps {
+  labels?: ReturnType<typeof getT>
   tel?: string
   services: IService[]
   locale?: Locale
   basePath?: string
 }
 
-export function ProductList({ services, tel = 'tel:+905511672228', locale = 'tr', basePath = '' }: ProductListProps) {
-  const t = getT(locale)
+export function ProductList({ labels, services, tel = 'tel:+905511672228', locale = 'tr', basePath = '' }: ProductListProps) {
+  const t = labels ?? getT(locale)
   return (
     <div className="inner-wrap catalogue">
       <nav className="breadcrumbs" aria-label={t.productList.quickNav}>

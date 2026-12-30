@@ -6,7 +6,9 @@ services:
     init: true
     mem_limit: 768m
     environment:
+      CROWN_KEY_FILE: /run/secrets/crown_key
       CMS_ORIGIN: http://cms-core:8787
+    secrets: [crown_key]
     networks:
       ingress:
         aliases: [crownpro-web]
@@ -20,3 +22,6 @@ networks:
   ingress:
     external: true
     name: cms-proxy
+secrets:
+  crown_key:
+    file: /opt/site-cms/production/crown-key

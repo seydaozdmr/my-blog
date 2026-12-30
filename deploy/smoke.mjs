@@ -13,8 +13,16 @@ for (const path of [...paths, '/privacy', '/en/privacy', '/ru/privacy']) {
   const res = await fetch(origin + path, { redirect: 'manual' })
   assert.equal(res.status, 200, path)
   const html = await res.text()
+  if (path.endsWith('/contact')) assert(html.includes('action="/api/contact"'), path)
   assert.match(html, /<h1[ >]/, path)
   assert(html.includes('lang="' + (/^\/(en|ru)(?:\/|$)/.exec(path)?.[1] ?? 'tr') + '"'), path)
   assert(!html.includes('NEXT_HTTP_ERROR_FALLBACK'), path)
 }
 console.log('Verified CMS routes:', paths.length + 3)
+
+// A malformed address must reach the private CMS validator and never create a row.
+const rejected = await fetch(origin + '/api/contact', {
+  method:'POST', headers:{origin, 'Content-Type':'application/json'},
+  body:JSON.stringify({locale:'tr', name:'Smoke', email:'invalid', subject:'Smoke', message:'Smoke'}),
+})
+assert.equal(rejected.status,400,'Contact validation')

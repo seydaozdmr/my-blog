@@ -1,3 +1,5 @@
+import Image from 'next/image'
+import { business } from '@/lib/cms'
 /**
  * CrownPro Logo — inline SVG, beyaz arka plan olmadan.
  * variant="color"  → orijinal renkler (kahverengi + yeşil)
@@ -20,7 +22,9 @@ const colors = {
   light: { main: '#ffffff', accent: '#86efac' },
 }
 
-export function Logo({ variant = 'color', className = '', width = 220 }: LogoProps) {
+export async function Logo({ variant = 'color', className = '', width = 220 }: LogoProps) {
+  const company = await business()
+  if (company.logo) return <Image unoptimized src={company.logo} width={width} height={Math.round(width / 3.12)} className={className} alt={company.name} />
   const { main, accent } = colors[variant]
   // Aspect ratio: 1170 / 375 ≈ 3.12
   const height = Math.round(width / 3.12)

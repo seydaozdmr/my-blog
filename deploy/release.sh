@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Invoked by yerel-deploy.sh crownpro in the immutable release directory.
-set -euo pipefail
+set -Eeuo pipefail
 umask 077
 image=$1
 [[ $image =~ ^crownpro:[0-9a-f]{12}$ ]]
@@ -17,15 +17,17 @@ if [ -n "$old" ]; then
   docker image inspect "$old" >/dev/null
   CROWN_IMAGE=$old docker compose -f "$prev/compose.yml" config -q
 fi
+docker run --rm --network none -v /opt/site-cms/production/crown-key:/run/key:ro "$image" node -e '
+  if(require("fs").readFileSync("/run/key","utf8").trim().length < 32) process.exit(1)'
 status=$(docker exec "$cms" node --input-type=module -e '
   const r = await fetch("http://127.0.0.1:8787/api/v1/sites/crownpro", { signal: AbortSignal.timeout(5000), redirect: "manual" })
-  console.log(r.status)')
-if [ "$status" != 200 ] && [ "$status" != 404 ]; then
+  console.log(r.status === 200 && !(await r.json()).content["ui-tr"] ? 299 : r.status)')
+if [ "$status" != 200 ] && [ "$status" != 299 ] && [ "$status" != 404 ]; then
   echo "CMS unavailable ($status), keeping the existing container"
   exit 1
 fi
-if [ "$status" = 404 ]; then
-  if [ -n "$old" ]; then echo "Missing CMS site, refusing to replace existing content"; exit 1; fi
+if [ "$status" != 200 ]; then
+  if [ "$status" = 404 ] && [ -n "$old" ]; then echo "Missing CMS site, refusing to replace existing content"; exit 1; fi
   docker exec "$cms" node server.mjs backup "/data/before-crownpro-$(date +%s).sqlite"
   docker run --rm --network none "$image" cat seed.json |
     docker exec -i "$cms" node --input-type=module -e "$(cat deploy/import.mjs)"
@@ -48,14 +50,31 @@ rollback() {
 trap rollback ERR
 docker compose up -d --no-build --pull never --wait --wait-timeout 150
 docker compose exec -T web node --input-type=module < deploy/smoke.mjs
-if ! grep -Fxq '# CrownPro' "$config"; then
-  ! grep -q 'antalyaagacbudama[.]com' "$config" || { echo "Domain already configured"; rollback; }
-  backup="$config.before-crownpro-$(date +%s)"
-  cp -p "$config" "$backup"
-  cat "$backup" deploy/Caddyfile | docker exec -i "$caddy" caddy validate --adapter caddyfile --config -
+backup="$config.before-crownpro-$(date +%s)"
+cp -p "$config" "$backup"
+candidate=$(mktemp)
+trap 'rm -f "$candidate"' EXIT
+python3 - "$backup" > "$candidate" <<'END'
+from pathlib import Path
+import sys
+original = Path(sys.argv[1]).read_bytes()
+old = Path('deploy/Caddyfile.v1').read_bytes()
+new = Path('deploy/Caddyfile').read_bytes()
+if original.count(new) == 1:
+    result = original
+elif original.count(old) == 1:
+    result = original.replace(old,new,1)
+elif b'antalyaagacbudama.com' not in original and b'# CrownPro' not in original:
+    result = original + new
+else:
+    raise SystemExit('Unexpected CrownPro config')
+sys.stdout.buffer.write(result)
+END
+if ! cmp -s "$candidate" "$backup"; then
+  docker exec -i "$caddy" caddy validate --adapter caddyfile --config - < "$candidate"
   cmp "$config" "$backup"
   changed=1
-  cat deploy/Caddyfile >> "$config"
+  cat "$candidate" > "$config"
   docker exec "$caddy" caddy reload --config /etc/caddy/Caddyfile
 fi
 docker exec "$caddy" wget -q -O /dev/null http://crownpro-web:3000/api/health

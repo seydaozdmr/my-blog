@@ -1,4 +1,5 @@
 export interface IService {
+  seoTitle?: string; seoDescription?: string; seoImage?: string;
   id: number;
   title: string;
   description: string;
