@@ -84,7 +84,7 @@ else:
 sys.stdout.buffer.write(result)
 END
 if ! cmp -s "$candidate" "$backup"; then
-  docker exec -i "$caddy" caddy validate --adapter caddyfile --config - < "$candidate"
+  docker exec -i "$caddy" caddy validate --adapter caddyfile --config /dev/stdin < "$candidate"
   cmp "$config" "$backup"
   changed=1
   cat "$candidate" > "$config"

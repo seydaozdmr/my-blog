@@ -148,3 +148,9 @@ bağımlılıktaki güncel 8.5.x sürümüyle eşitlenir.
 Picomatch kaydına dayanıyordu: [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf).
 GitHub bu kaydı aynı gün geri çekmişti; npm veritabanı henüz bunu yansıtmıyordu. Uyarı gizlenmez,
 `npm audit` çıktısı bu yüzden sıfır olmayabilir. Başka bir advisory görülürse ayrıca değerlendirilmelidir.
+
+### Yönetim adresini geri alma
+
+Kendi alan adında panel sunmayan eski bir sürüme dönmeden önce sunucuda yeni CrownPro
+sürüm dizininden `bash deploy/restore-panel.sh` çalıştırın. Bu işlem sadece CrownPro
+bloğunu önceki yönlendirmeye döndürür. Ardından önceki web ve gerekiyorsa CMS sürümüne dönün.
