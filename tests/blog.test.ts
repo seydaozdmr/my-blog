@@ -14,6 +14,8 @@ describe('Blog', () => {
   })
   it('handles missing translations separately from services with the same slug', () => {
     const index = {tr:['/blog/deneme'],en:['deneme'],ru:['/blog/deneme']}
+    expect(Object.keys(publishedAlternates('tr','/blog',index).languages)).toEqual(['tr','ru','x-default'])
+    expect(translatedPath('en','/blog',index)).toBe('/blog')
     expect(translatedPath('en','/blog/deneme',index)).toBe('/blog')
     expect(translatedPath('en','/products/deneme',index)).toBe('/products/deneme')
     expect(Object.keys(publishedAlternates('tr','/blog/deneme',index).languages)).toEqual(['tr','ru','x-default'])

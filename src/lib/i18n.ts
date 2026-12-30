@@ -49,7 +49,11 @@ export function publishedAlternates(locale: Locale, pathname: string, index?: Se
   const { canonical, languages } = getAlternates(locale, pathname)
   return {
     canonical,
-    languages: Object.fromEntries(Object.entries(languages).filter(([key]) =>
-      translatedPath(key === 'x-default' ? 'tr' : key as Locale, pathname, index) === pathname)),
+    languages: Object.fromEntries(Object.entries(languages).filter(([key]) => {
+      const lang = key === 'x-default' ? 'tr' : key as Locale
+      // Empty journals stay navigable, but have no indexable translation yet.
+      if (pathname === '/blog' && index) return index[lang]?.some(path => path.startsWith('/blog/'))
+      return translatedPath(lang, pathname, index) === pathname
+    })),
   }
 }
