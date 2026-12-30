@@ -15,7 +15,11 @@ export function middleware(request: NextRequest) {
   const locale = getPathLocale(pathname)
   if (locale !== 'tr' || /^\/products\/[^/]+\/?$/.test(pathname)) {
     const response = NextResponse.next()
-    response.cookies.set('NEXT_LOCALE', locale, { path: '/', maxAge: 60 * 60 * 24 * 365 })
+    const prefetch = request.headers.has('next-router-prefetch') ||
+      ['purpose', 'sec-purpose'].some(key => request.headers.get(key)?.includes('prefetch'))
+    if (!prefetch && request.method === 'GET') {
+      response.cookies.set('NEXT_LOCALE', locale, { path: '/', maxAge: 60 * 60 * 24 * 365 })
+    }
     return response
   }
 

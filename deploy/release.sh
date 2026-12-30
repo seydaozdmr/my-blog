@@ -17,7 +17,15 @@ if [ -n "$old" ]; then
   docker image inspect "$old" >/dev/null
   CROWN_IMAGE=$old docker compose -f "$prev/compose.yml" config -q
 fi
-if docker exec "$cms" node -e 'fetch("http://127.0.0.1:8787/api/v1/sites/crownpro").then(r=>process.exit(r.status===404?0:1))'; then
+status=$(docker exec "$cms" node --input-type=module -e '
+  const r = await fetch("http://127.0.0.1:8787/api/v1/sites/crownpro", { signal: AbortSignal.timeout(5000), redirect: "manual" })
+  console.log(r.status)')
+if [ "$status" != 200 ] && [ "$status" != 404 ]; then
+  echo "CMS unavailable ($status), keeping the existing container"
+  exit 1
+fi
+if [ "$status" = 404 ]; then
+  if [ -n "$old" ]; then echo "Missing CMS site, refusing to replace existing content"; exit 1; fi
   docker exec "$cms" node server.mjs backup "/data/before-crownpro-$(date +%s).sqlite"
   docker run --rm --network none "$image" cat seed.json |
     docker exec -i "$cms" node --input-type=module -e "$(cat deploy/import.mjs)"
