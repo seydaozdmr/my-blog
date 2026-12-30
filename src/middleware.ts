@@ -18,6 +18,10 @@ export function middleware(request: NextRequest) {
     return response
   }
 
+  // A shared detail URL identifies a specific published translation. Other
+  // languages may still be drafts, so switch these pages only via the selector.
+  if (/^\/products\/[^/]+\/?$/.test(pathname)) return NextResponse.next()
+
   // Check explicit cookie preference first
   const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value
   if (cookieLocale === 'tr') return NextResponse.next()

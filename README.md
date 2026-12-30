@@ -103,7 +103,7 @@ Vercel dil yönlendirmeleri için middleware ve görsel optimizasyonunu sağlar.
 barındıran başka bir platforma geçişte bunlar için ayrıca statik export uyarlaması gerekir.
 
 `NEXT_LOCALE` çerezi kullanıcının seçimini bir yıl saklar. Ön ekli bir dil rotası doğrudan
-açıldığında o dil kullanılır; diğer rotalarda önce çerez, sonra `Accept-Language` değerlendirilir.
+açıldığında o dil kullanılır; doğrudan hizmet detayları bağlantının dilinde açılır. Diğer rotalarda önce çerez, sonra `Accept-Language` değerlendirilir.
 Query parametreleri yönlendirmede korunur.
 
 ## İletişim ve kişisel veri
