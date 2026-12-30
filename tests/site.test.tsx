@@ -34,6 +34,21 @@ describe('localized site', () => {
     }
   })
 
+  it('keeps direct service links in the published language even with another preference', () => {
+    const response = middleware(new NextRequest('https://example.com/products/tek-dil', {
+      headers: { cookie: 'NEXT_LOCALE=en', 'accept-language': 'en' },
+    }))
+    expect(response.headers.get('location')).toBeNull()
+    expect(response.cookies.get('NEXT_LOCALE')?.value).toBe('tr')
+  })
+
+  it('leaves the language cookie unchanged for prefetched routes', () => {
+    const response = middleware(new NextRequest('https://example.com/products/palmiye-budama', {
+      headers: { 'next-router-prefetch': '1', cookie: 'NEXT_LOCALE=en' },
+    }))
+    expect(response.cookies.get('NEXT_LOCALE')).toBeUndefined()
+  })
+
   it('keeps query strings on language redirects and respects explicit preferences', () => {
     const redirect = middleware(new NextRequest('https://example.com/contact?source=home', { headers: { 'accept-language': 'en-GB,en;q=0.9' } }))
     expect(redirect.headers.get('location')).toBe('https://example.com/en/contact?source=home')

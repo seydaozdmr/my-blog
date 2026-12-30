@@ -1,3 +1,5 @@
+import { business, cms, media } from '@/lib/cms'
+import aboutCopy from '@/lib/about.json'
 import { getAlternates, socialImages } from '@/lib/i18n'
 import { Metadata } from 'next'
 import Image from 'next/image'
@@ -58,17 +60,19 @@ const VALUES = [
 
 const STATS = [
   { value: '500+', label: 'Завершённых проектов' },
-  { value: '10+', label: 'Лет опыта' },
+  { value: '4', label: 'Года опыта' },
   { value: '24/7', label: 'Экстренная служба' },
   { value: '100%', label: 'Удовлетворённость клиентов' },
 ]
 
-export default function RuAboutPage() {
+export default async function RuAboutPage() {
+  const locale = "ru"
+  const info = (await cms())?.[`info-${locale}`][0]
+  const company = await business()
+  const stats = STATS.map((item, i) => ({ ...item, value: i === 0 ? company.projects + '+' : i === 1 ? company.experience : item.value }))
   return (
     <>
-      <PageMasthead locale="ru" section="about" title="О нас" image="/new_images/IMG_1378.webp" position="50% 62%">
-        Профессиональный уход за деревьями с сертифицированными ISA арбористами в Анталье. Безопасность, качество и уважение к природе — основа каждого нашего проекта.
-      </PageMasthead>
+      <PageMasthead locale="ru" section="about" title={info?.title ?? aboutCopy[locale].title} image={media(info?.aboutPhoto) ?? "/new_images/IMG_1378.webp"} position="50% 62%">{info?.intro ?? aboutCopy[locale].intro}</PageMasthead>
 
       <section className="about-section py-16 md:py-24">
         <div className="container mx-auto px-6 max-w-6xl">
@@ -100,9 +104,7 @@ export default function RuAboutPage() {
                 </h2>
               </div>
               <div className="space-y-4 text-gray-600 leading-relaxed">
-                <p>CrownPro — профессиональная команда по уходу за деревьями из сертифицированных ISA (International Society of Arboriculture) арбористов, базирующаяся в Анталье. Мы не просто спиливаем деревья — мы оцениваем их биологию, профиль рисков и долгосрочное здоровье.</p>
-                <p>Мы работаем с использованием техник высотного лазания — без кранов — применяя экологичные подходы. От деревьев вблизи линий электропередач до крупных деревьев в стеснённых условиях — мы безопасно выполняем самые сложные проекты.</p>
-                <p>Мы применяем международные стандарты арборикультуры в каждом проекте, включая модель CODIT. Мы принимаем правильные решения сегодня ради будущего ваших деревьев.</p>
+                {(info?.body ?? aboutCopy[locale].body).split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>
               <div className="pt-4">
                 <Link href="/ru/contact" className="inline-flex items-center gap-2 bg-[#172c22] hover:bg-[#294832] text-white font-bold py-3 px-8 rounded-full transition-all duration-300 hover:scale-105">
@@ -118,7 +120,7 @@ export default function RuAboutPage() {
       <section className="about-facts py-14">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
-            {STATS.map((s) => (
+            {stats.map((s) => (
               <div key={s.label}>
                 <div className="font-serif text-5xl md:text-6xl text-[#ffd197] mb-2">{s.value}</div>
                 <div className="text-white/70 text-sm font-medium uppercase tracking-wide">{s.label}</div>

@@ -2,7 +2,7 @@ import { ServiceDetailPage, serviceMetadata, serviceParams } from '@/components/
 
 type Props = { params: Promise<{ slug: string }> }
 
-export const dynamicParams = false
+export const dynamicParams = true
 export function generateStaticParams() { return serviceParams('ru') }
 export async function generateMetadata({ params }: Props) {
   return serviceMetadata((await params).slug, 'ru')

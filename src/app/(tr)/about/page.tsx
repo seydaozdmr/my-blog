@@ -1,3 +1,5 @@
+import { business, cms, media } from '@/lib/cms'
+import aboutCopy from '@/lib/about.json'
 import { getAlternates, socialImages } from '@/lib/i18n'
 import { Metadata } from 'next'
 import Image from 'next/image'
@@ -59,18 +61,20 @@ const VALUES = [
 
 const STATS = [
   { value: '500+', label: 'Tamamlanan Proje' },
-  { value: '10+', label: 'Yıllık Deneyim' },
+  { value: '4', label: 'Yıllık Deneyim' },
   { value: '7/24', label: 'Acil Hizmet' },
   { value: '%100', label: 'Müşteri Memnuniyeti' },
 ]
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const locale = "tr"
+  const info = (await cms())?.[`info-${locale}`][0]
+  const company = await business()
+  const stats = STATS.map((item, i) => ({ ...item, value: i === 0 ? company.projects + '+' : i === 1 ? company.experience : item.value }))
   return (
     <>
       {/* Hero */}
-      <PageMasthead locale="tr" section="about" title="Hakkımızda" image="/new_images/IMG_1378.webp" position="50% 62%">
-        Antalya&apos;da ISA sertifikalı arboristlerle profesyonel ağaç bakımı. Güvenlik, kalite ve doğaya saygı her projemizin temelidir.
-      </PageMasthead>
+      <PageMasthead locale="tr" section="about" title={info?.title ?? aboutCopy[locale].title} image={media(info?.aboutPhoto) ?? "/new_images/IMG_1378.webp"} position="50% 62%">{info?.intro ?? aboutCopy[locale].intro}</PageMasthead>
 
       {/* Who we are */}
       <section className="about-section py-16 md:py-24">
@@ -123,22 +127,7 @@ export default function AboutPage() {
               </div>
 
               <div className="space-y-4 text-gray-600 leading-relaxed">
-                <p>
-                  CrownPro, Antalya&apos;da faaliyet gösteren ISA (International Society of Arboriculture)
-                  sertifikalı arboristlerden oluşan profesyonel ağaç bakımı ekibidir. Ağaçları sadece
-                  kesmiyoruz — onların biyolojisini, risk profilini ve uzun vadeli sağlığını
-                  değerlendiriyoruz.
-                </p>
-                <p>
-                  Yüksek tırmanış tekniklerini kullanarak vinç gerektirmeyen, çevre dostu yaklaşımlarla
-                  çalışıyoruz. Elektrik hatlarına yakın ağaçlardan dar alanlardaki büyük ağaçlara,
-                  en zorlu projeleri güvenle tamamlıyoruz.
-                </p>
-                <p>
-                  CODIT (Compartmentalization of Decay in Trees) modeli başta olmak üzere uluslararası
-                  arboristlik standartlarını her projede uyguluyoruz. Ağacınızın geleceği için bugün
-                  doğru kararları veriyoruz.
-                </p>
+                {(info?.body ?? aboutCopy[locale].body).split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>
 
               <div className="pt-4">
@@ -161,7 +150,7 @@ export default function AboutPage() {
       <section className="about-facts py-14">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
-            {STATS.map((s) => (
+            {stats.map((s) => (
               <div key={s.label}>
                 <div className="font-serif text-5xl md:text-6xl text-[#ffd197] mb-2">{s.value}</div>
                 <div className="text-white/70 text-sm font-medium uppercase tracking-wide">{s.label}</div>

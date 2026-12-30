@@ -1,0 +1,22 @@
+name: crownpro
+services:
+  web:
+    image: ${CROWN_IMAGE:?CROWN_IMAGE required}
+    restart: unless-stopped
+    init: true
+    mem_limit: 768m
+    environment:
+      CMS_ORIGIN: http://cms-core:8787
+    networks:
+      ingress:
+        aliases: [crownpro-web]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 15s
+      start_period: 10s
+      timeout: 6s
+      retries: 4
+networks:
+  ingress:
+    external: true
+    name: cms-proxy

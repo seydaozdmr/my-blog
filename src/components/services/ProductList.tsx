@@ -5,12 +5,13 @@ import type { IService } from '@/types/service'
 import { getT, type Locale } from '@/lib/translations'
 
 interface ProductListProps {
+  tel?: string
   services: IService[]
   locale?: Locale
   basePath?: string
 }
 
-export function ProductList({ services, locale = 'tr', basePath = '' }: ProductListProps) {
+export function ProductList({ services, tel = 'tel:+905511672228', locale = 'tr', basePath = '' }: ProductListProps) {
   const t = getT(locale)
   return (
     <div className="inner-wrap catalogue">
@@ -27,7 +28,7 @@ export function ProductList({ services, locale = 'tr', basePath = '' }: ProductL
           {services.map(service => (
             <article id={service.key} key={service.key} className="catalogue-entry">
               {service.image && <div className="entry-photo">
-                <Image src={service.image} alt="" fill sizes="(max-width: 720px) 90vw, 55vw" style={{ objectPosition: service.imagePosition }} />
+                <Image unoptimized={service.image.startsWith('/media/')} src={service.image} alt="" fill sizes="(max-width: 720px) 90vw, 55vw" style={{ objectPosition: service.imagePosition }} />
               </div>}
               <p className="page-kicker">{service.comingSoon ? t.productList.comingSoon : t.productList.location + ' · ' + t.productList.professional}</p>
               <h2>{service.comingSoon ? service.title :
@@ -40,7 +41,7 @@ export function ProductList({ services, locale = 'tr', basePath = '' }: ProductL
                 </details>
                 <div className="entry-actions">
                   <Link className="editorial-link" href={basePath + '/contact'}>{t.productList.getQuote}</Link>
-                  <a className="editorial-link" href="tel:+905511672228">{t.productList.callNow}</a>
+                  <a className="editorial-link" href={tel}>{t.productList.callNow}</a>
                 </div>
               </>}
             </article>

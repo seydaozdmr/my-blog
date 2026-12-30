@@ -1,3 +1,5 @@
+import { business, cms, media } from '@/lib/cms'
+import aboutCopy from '@/lib/about.json'
 import { getAlternates, socialImages } from '@/lib/i18n'
 import { Metadata } from 'next'
 import Image from 'next/image'
@@ -60,17 +62,19 @@ const VALUES = [
 
 const STATS = [
   { value: '500+', label: 'Completed Projects' },
-  { value: '10+', label: 'Years of Experience' },
+  { value: '4', label: 'Years of Experience' },
   { value: '24/7', label: 'Emergency Service' },
   { value: '100%', label: 'Client Satisfaction' },
 ]
 
-export default function EnAboutPage() {
+export default async function EnAboutPage() {
+  const locale = "en"
+  const info = (await cms())?.[`info-${locale}`][0]
+  const company = await business()
+  const stats = STATS.map((item, i) => ({ ...item, value: i === 0 ? company.projects + '+' : i === 1 ? company.experience : item.value }))
   return (
     <>
-      <PageMasthead locale="en" section="about" title="About Us" image="/new_images/IMG_1378.webp" position="50% 62%">
-        Professional tree care with ISA-certified arborists in Antalya. Safety, quality and respect for nature are the foundation of every project.
-      </PageMasthead>
+      <PageMasthead locale="en" section="about" title={info?.title ?? aboutCopy[locale].title} image={media(info?.aboutPhoto) ?? "/new_images/IMG_1378.webp"} position="50% 62%">{info?.intro ?? aboutCopy[locale].intro}</PageMasthead>
 
       <section className="about-section py-16 md:py-24">
         <div className="container mx-auto px-6 max-w-6xl">
@@ -122,21 +126,7 @@ export default function EnAboutPage() {
               </div>
 
               <div className="space-y-4 text-gray-600 leading-relaxed">
-                <p>
-                  CrownPro is a professional tree care team of ISA (International Society of
-                  Arboriculture) certified arborists based in Antalya. We don&apos;t just cut trees —
-                  we evaluate their biology, risk profile and long-term health.
-                </p>
-                <p>
-                  We work using high-altitude climbing techniques — no cranes required — with
-                  eco-friendly approaches. From trees near power lines to large trees in confined
-                  spaces, we safely complete the most challenging projects.
-                </p>
-                <p>
-                  We apply international arboriculture standards on every project, including the
-                  CODIT (Compartmentalization of Decay in Trees) model. We make the right decisions
-                  today for the future of your trees.
-                </p>
+                {(info?.body ?? aboutCopy[locale].body).split(/\n\s*\n/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
               </div>
 
               <div className="pt-4">
@@ -158,7 +148,7 @@ export default function EnAboutPage() {
       <section className="about-facts py-14">
         <div className="container mx-auto px-6 max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
-            {STATS.map((s) => (
+            {stats.map((s) => (
               <div key={s.label}>
                 <div className="font-serif text-5xl md:text-6xl text-[#ffd197] mb-2">{s.value}</div>
                 <div className="text-white/70 text-sm font-medium uppercase tracking-wide">{s.label}</div>
