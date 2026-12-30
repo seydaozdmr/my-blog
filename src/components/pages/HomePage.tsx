@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { business, cms, media } from '@/lib/cms'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -18,7 +19,9 @@ const featured = [
 export async function HomePage({ locale }: { locale: Locale }) {
   const t = getT(locale)
   const company = await business()
-  const home = (await cms())?.[`home-${locale}`][0]
+  const snapshot = await cms()
+  const home = snapshot?.[`home-${locale}`][0]
+  if (snapshot && !home) redirect(localePath(locale, '/products'))
   const copy = home ? {
     ...homeCopy[locale], headline: [home.title, home.accent], lead: home.lead,
     teamTitle: [home.team, home.teamAccent], teamBody: home.teamBody, visit: home.visit,
