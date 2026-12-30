@@ -1,0 +1,24 @@
+
+# CrownPro
+www.antalyaagacbudama.com {
+  redir https://antalyaagacbudama.com{uri} 308
+}
+antalyaagacbudama.com {
+  encode zstd gzip
+  @panel path /admin /admin/* /yonetim /yonetim/
+  redir @panel https://antalyatufaninsaat.com/admin/ 302
+  @private path /_internal/* /api/admin/* /api/health
+  header /_next/static/* Access-Control-Allow-Origin https://antalyatufaninsaat.com
+  handle @private {
+    respond 404
+  }
+  handle /media/crownpro/* {
+    reverse_proxy cms-core:8787
+  }
+  handle {
+    reverse_proxy crownpro-web:3000 {
+      header_up -X-Crown-Preview
+      header_up X-Real-IP {remote_host}
+    }
+  }
+}

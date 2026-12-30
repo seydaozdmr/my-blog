@@ -5,10 +5,17 @@ www.antalyaagacbudama.com {
 }
 antalyaagacbudama.com {
   encode zstd gzip
-  @panel path /admin /admin/* /yonetim /yonetim/
-  redir @panel https://antalyatufaninsaat.com/admin/ 302
+  @panelEntry path /admin /yonetim /yonetim/
+  redir @panelEntry /admin/ 302
+  @panel path /admin/ /admin/app.js /admin/app.css /api/admin/login /api/admin/logout /api/admin/session /api/admin/sites/crownpro /api/admin/sites/crownpro/*
   @private path /_internal/* /api/admin/* /api/health
   header /_next/static/* Access-Control-Allow-Origin https://antalyatufaninsaat.com
+  handle @panel {
+    header X-Robots-Tag "noindex, nofollow"
+    reverse_proxy cms-core:8787 {
+      header_up Host antalyaagacbudama.com
+    }
+  }
   handle @private {
     respond 404
   }

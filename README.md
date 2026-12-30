@@ -49,7 +49,7 @@ Hakkımızda ve gizlilik politikası gibi uzun metinler dil başına ilgili sayf
 CMS_ORIGIN yalnızca sunucunun özel ağındaki Site CMS adresidir. Next.js, crownpro sitesinin yayın API’sini
 her istekte okur. CMS kapalıysa sağlık kontrolü başarısız olur. Taslaklar sunulmaz.
 
-Ortak panelde CrownPro’yu seçin. Firma ve mesai bilgileri üç dilde ortaktır. Ana sayfa, tanıtım,
+CrownPro yönetimi https://antalyaagacbudama.com/admin/ adresinde açılır. Ortak CMS hesabınızla bu alanda ayrı oturum açın. Firma ve mesai bilgileri üç dilde ortaktır. Ana sayfa, tanıtım,
 iletişim ve hizmet kayıtlarını dil bazında düzenleyin. Hizmetler için üç dilde aynı kodu kullanın.
 Bir dilin ana sayfası yayından kaldırılırsa ziyaretçiler o dilin hizmet listesine yönlendirilir. Kaydet taslak oluşturur. Yayınla değişikliği yeni isteklere açar. Görsel seçilmezse paketli fotoğraf kullanılır.
 Menü, alt bilgi, görseller, kurumsal bölümler, SEO, gizlilik ve form alanları panelden değişir.
@@ -148,3 +148,9 @@ bağımlılıktaki güncel 8.5.x sürümüyle eşitlenir.
 Picomatch kaydına dayanıyordu: [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf).
 GitHub bu kaydı aynı gün geri çekmişti; npm veritabanı henüz bunu yansıtmıyordu. Uyarı gizlenmez,
 `npm audit` çıktısı bu yüzden sıfır olmayabilir. Başka bir advisory görülürse ayrıca değerlendirilmelidir.
+
+### Yönetim adresini geri alma
+
+Kendi alan adında panel sunmayan eski bir sürüme dönmeden önce sunucuda yeni CrownPro
+sürüm dizininden `bash deploy/restore-panel.sh` çalıştırın. Bu işlem sadece CrownPro
+bloğunu önceki yönlendirmeye döndürür. Ardından önceki web ve gerekiyorsa CMS sürümüne dönün.
